@@ -1,0 +1,4205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>加密市场全景图终端 · Institutional On-Chain Panorama</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230F2537'/><path d='M6 22 L13 14 L18 18 L26 9' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <style>
+    /* ==================== INSTITUTIONAL MINIMALIST DESIGN TOKENS ==================== */
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --surface-alt: #F1F5F9;
+      --navy: #0F2537;
+      --navy-mid: #1E3A8A;
+      --ink: #0F172A;
+      --text: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --up: #059669;
+      --up-bg: #ECFDF5;
+      --down: #DC2626;
+      --down-bg: #FEF2F2;
+      --warn: #B45309;
+      --warn-bg: #FFFBEB;
+      --radius: 8px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --serif: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .num {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .serif { font-family: var(--serif); }
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+    .muted { color: var(--muted); }
+
+    /* ==================== CONTAINER & TOP HEADER ==================== */
+    .app-wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 20px 44px;
+    }
+
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--navy);
+      flex-wrap: wrap;
+    }
+    .brand-col h1 {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-badge {
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--navy);
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .clock-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .clock-val {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    button {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    button:hover {
+      background: var(--surface);
+      border-color: var(--navy);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+    button.btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+    button.btn-primary:hover {
+      background: var(--navy-mid);
+      border-color: var(--navy-mid);
+    }
+    button.btn-active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* ==================== STATUS & AUDIT PILL BAR ==================== */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 0 4px;
+      font-size: 11px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94A3B8;
+      flex-shrink: 0;
+    }
+    .pill.ok { background: var(--up-bg); border-color: #A7F3D0; color: #065F46; }
+    .pill.ok .dot { background: var(--up); }
+    .pill.warn { background: var(--warn-bg); border-color: #FDE68A; color: #92400E; }
+    .pill.warn .dot { background: #D97706; }
+    .pill.err { background: var(--down-bg); border-color: #FECACA; color: #991B1B; }
+    .pill.err .dot { background: var(--down); }
+
+    /* ==================== SECTION HEADERS & CARDS ==================== */
+    .sec-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 22px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-hdr h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+    .sec-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .card-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ==================== SECTION 1: 6 KEY ASSET KPI CARDS ==================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 1160px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease;
+    }
+    .kpi-card:hover { border-color: var(--navy-mid); }
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .kpi-sym-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .kpi-bar-accent {
+      width: 3px;
+      height: 15px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .kpi-sym {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--navy);
+    }
+    .kpi-name {
+      font-size: 10.5px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .chg-badge {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .chg-badge.up { background: var(--up-bg); color: var(--up); }
+    .chg-badge.down { background: var(--down-bg); color: var(--down); }
+    .chg-badge.flat { background: var(--surface-alt); color: var(--muted); }
+
+    .kpi-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+    .spark-wrap {
+      width: 100%;
+      height: 36px;
+    }
+    .spark-svg {
+      width: 100%;
+      height: 36px;
+      display: block;
+      overflow: visible;
+    }
+    .kpi-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--muted);
+      border-top: 1px solid #F1F5F9;
+      padding-top: 5px;
+      gap: 4px;
+    }
+
+    /* ==================== SECTION 2: PRICE CURVE & EVENTS ==================== */
+    .tag-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #065F46;
+      background: var(--up-bg);
+      border: 1px solid #A7F3D0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--mono);
+    }
+    @keyframes liveDotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--up);
+      display: inline-block;
+      animation: liveDotPulse 1.8s infinite ease-in-out;
+    }
+
+    .legend-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 14px;
+      border-bottom: 1px solid #F1F5F9;
+      background: #FFFFFF;
+    }
+    .legend-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .leg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #FFFFFF;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .leg-pill.off {
+      opacity: 0.35;
+      background: var(--surface);
+    }
+    .swatch {
+      width: 10px;
+      height: 3px;
+      border-radius: 1px;
+      display: inline-block;
+    }
+
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      padding: 8px 12px 6px;
+      background: #FFFFFF;
+      min-height: 340px;
+    }
+    .tooltip {
+      position: absolute;
+      display: none;
+      pointer-events: none;
+      z-index: 20;
+      background: rgba(15, 37, 55, 0.96);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11px;
+      min-width: 205px;
+      max-width: 280px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 12px;
+      padding: 10px 14px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    @media (max-width: 820px) {
+      .events-grid { grid-template-columns: 1fr; }
+    }
+    .ev-item {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-size: 11px;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .ev-item:hover, .ev-item.active {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: var(--navy);
+    }
+    .ev-num {
+      font-weight: 800;
+      color: var(--navy-mid);
+      flex-shrink: 0;
+    }
+    .ev-date {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    /* ==================== SECTION 3: MACRO STRIP, INSIGHTS & PANORAMA ==================== */
+    .macro-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 1024px) {
+      .macro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .macro-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+    }
+    .macro-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .macro-val {
+      margin-top: 4px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .macro-sub {
+      margin-top: 3px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .insights-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      transition: background 0.35s ease;
+    }
+    .insights-box.pulse { background: #F0FDF4; }
+    .insights-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .insights-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .insights-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .insights-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .insights-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--navy-mid);
+      font-weight: 700;
+    }
+
+    .pano-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 0;
+    }
+    @media (max-width: 980px) {
+      .pano-layout { grid-template-columns: 1fr; }
+    }
+    .pano-bars {
+      padding: 14px;
+      border-right: 1px solid var(--border);
+    }
+    @media (max-width: 980px) {
+      .pano-bars { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    .bar-item {
+      margin-bottom: 10px;
+    }
+    .bar-item:last-child { margin-bottom: 0; }
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 11.5px;
+      margin-bottom: 3px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #F1F5F9;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #F1F5F9;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 11px;
+      border-bottom: 1px solid var(--border);
+    }
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { background: var(--surface-alt); }
+    th.r, td.r { text-align: right; }
+    tbody tr:hover { background: #F8FAFC; }
+
+    /* ==================== SECTION 4: FOUR CHAINS INSTITUTIONAL MONITOR ==================== */
+    .chains-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 980px) {
+      .chains-grid { grid-template-columns: 1fr; }
+    }
+    .chain-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chain-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .chain-hdr h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .chain-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--navy-mid);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .chain-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .mini-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .mini-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+    }
+    .mini-stat .ml {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .mini-stat .mv {
+      margin-top: 2px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .mini-stat .ms {
+      font-size: 9.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .pie-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #FFFFFF;
+      flex-wrap: wrap;
+    }
+    .pie-legend {
+      flex: 1;
+      min-width: 170px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11px;
+    }
+    .pie-leg-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .pie-leg-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .pie-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .research-note {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy-mid);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .research-note strong { color: var(--navy); }
+    .vs-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 11px;
+    }
+    .vs-col {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+    }
+
+    /* ==================== SECTION 5: PQC SECTOR & COMPANIES MONITOR ==================== */
+    .pqc-chip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pqc-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .pqc-chip:hover { border-color: var(--navy); color: var(--navy); }
+    .pqc-chip.active { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+    .pqc-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .pqc-badge.native { background: #0F2537; color: #FFFFFF; }
+    .pqc-badge.hybrid { background: #DBEAFE; color: #1E3A8A; }
+    .pqc-badge.roadmap { background: #F1F5F9; color: #334155; border: 1px solid var(--border-strong); }
+    .pqc-badge.pure { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .pqc-badge.hw { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+    .pqc-badge.infra { background: #EFF6FF; color: #1E3A8A; border: 1px solid #BFDBFE; }
+    .pqc-split {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 14px;
+      padding: 12px 14px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .pqc-split { grid-template-columns: 1fr; }
+    }
+    .pqc-side-panel {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pqc-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pqc-tl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy-mid);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+    .pqc-tl-date {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 10.5px;
+      margin-bottom: 2px;
+    }
+
+    /* ==================== SECTION 6: PUBLIC SNAPSHOT & AUTO-SYNC BAR ==================== */
+    .bottom-sync-bar {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sync-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sync-meta-title {
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--navy);
+    }
+    .sync-meta-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .drop-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 37, 55, 0.72);
+      color: #FFFFFF;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      font-size: 18px;
+      font-weight: 700;
+      border: 4px dashed #93C5FD;
+    }
+    .drop-overlay.show { display: flex; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 1000;
+      max-width: 420px;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .provenance-foot {
+      margin-top: 14px;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="drop-overlay" id="dropOverlay">释放文件以导入 crypto_panorama_snapshot (.txt / .json) 并增量续传</div>
+<div class="toast" id="toast"></div>
+<input type="file" id="snapshotFileInput" accept=".txt,.json,text/plain,application/json" style="display:none" />
+
+<div class="app-wrap">
+  <!-- ==================== HEADER ==================== -->
+  <header class="top-header">
+    <div class="brand-col">
+      <h1>
+        <span>加密市场全景图与重点公链实时终端</span>
+        <span class="brand-badge">LIVE ON-CHAIN</span>
+      </h1>
+      <div class="brand-sub">零模拟数据 · 直连 DeFiLlama / Hyperliquid L1 / CoinGecko 公开实时接口 · 融合主流公链与抗量子赛道公开投研基线</div>
+    </div>
+
+    <div class="header-actions">
+      <div class="clock-bar">
+        <span>香港时间 (HKT / UTC+8)：</span>
+        <span class="clock-val" id="hktClock">—</span>
+      </div>
+      <div class="btn-row">
+        <button id="btnHotRefresh" class="btn-primary" onclick="refreshAll(false, 'hot')" title="仅刷新热数据与历史缺口，温数据走 15m SWR">⚡ 极速增量刷新</button>
+        <button id="btnFullRefresh" onclick="refreshAll(true, 'full')" title="强制重拉全量 DeFiLlama 协议/公链/稳定币/四链数据与全部行情">↻ 全量深度刷新</button>
+        <button onclick="exportMainChartPng()">🖼 导出主图 PNG</button>
+        <button onclick="copyMarkdownBrief()">📋 复制 Markdown 简报</button>
+        <button onclick="exportSnapshotFile()">⬇ 导出实盘快照</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STATUS & AUDIT BAR ==================== -->
+  <div class="status-strip">
+    <span class="pill warn" id="pillAudit"><span class="dot"></span><span>显示校验: 初始化中...</span></span>
+    <span class="pill" id="pillCoins"><span class="dot"></span><span>行情与日线: 等待拉取</span></span>
+    <span class="pill" id="pillLlama"><span class="dot"></span><span>DeFiLlama 全景: 等待拉取</span></span>
+    <span class="pill" id="pillHL"><span class="dot"></span><span>Hyperliquid / HIP-3: 等待拉取</span></span>
+    <span class="pill" id="pillCG"><span class="dot"></span><span>CoinGecko: 可选同步</span></span>
+    <span class="pill" id="pillPQC"><span class="dot"></span><span>PQC 抗量子赛道: 等待拉取</span></span>
+    <span class="pill" id="pillCache"><span class="dot"></span><span>云端快照: 加载中</span></span>
+  </div>
+
+  <!-- ==================== SECTION 1: 6 KEY ASSETS ==================== -->
+  <div class="sec-hdr">
+    <h2 class="serif">一、重点资产实时价格与 7 日曲线看板</h2>
+    <span class="sec-sub">BTC · ETH · SOL · BNB · ZEC · HYPE · 实时双源（DeFiLlama Coins + Hyperliquid L1 盘口）</span>
+  </div>
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <!-- ==================== SECTION 2: LAST YEAR TO LIVE "今" USD PRICE CURVE ==================== -->
+  <div class="sec-hdr">
+    <h2 class="serif" id="sec2Title">二、核心资产去年至今价格曲线（实时更新至「今」）</h2>
+    <span class="sec-sub" id="curveSourceNote">区间：2025-01-01 → 今（实时现价） · 含 BTC / ETH / SOL / BNB / ZEC · 标注 ①–⑧ 重大转折事件</span>
+  </div>
+  <section class="card">
+    <div class="card-bar">
+      <div style="font-weight:700;color:var(--navy);font-size:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span>BTC · ETH · SOL · BNB · ZEC 美元价格曲线 (USD)</span>
+        <span class="tag-live" id="liveNowBadge"><span class="live-dot"></span>实时「今」同步中</span>
+      </div>
+      <div class="btn-row">
+        <button id="btnRangeLastYear" class="btn-active" onclick="setCurveRange('lastYear')" title="固定从去年1月1日 (2025-01-01) 至当前实时价格">去年至今 (2025-01 → 今)</button>
+        <button id="btnRangeRolling1Y" onclick="setCurveRange('rolling1y')" title="从去年同日滚动至当前实时价格">滚动一年 (去年同日 → 今)</button>
+        <button id="btnModeLanes" class="btn-active" onclick="setPriceChartMode('lanes')" title="各币种独立真实美元纵轴，零压缩失真">分栏独立美元轴 ($)</button>
+        <button id="btnModeOverlay" onclick="setPriceChartMode('overlay')" title="5条价格曲线同框叠加对比形态，右标实时美元现价">同图叠加价格走势</button>
+        <button id="btnAutoTick" class="btn-active" onclick="toggleAutoLiveTick()" title="每 30 秒自动拉取最新成交价并推进曲线右端「今」">⏱ 30s自动更新: 开</button>
+      </div>
+    </div>
+    <div class="legend-bar">
+      <div class="legend-pills" id="curveLegends"></div>
+      <span style="font-size:10.5px;color:var(--muted);">图例直显「今」实时美元价与区间涨跌 · 点击图例显隐单币（单选即独享大画布）</span>
+    </div>
+    <div class="canvas-box" id="canvasBox">
+      <canvas id="mainChart" style="width:100%;height:488px;display:block;"></canvas>
+      <div id="chartTooltip" class="tooltip"></div>
+    </div>
+    <div class="events-grid" id="eventsGrid"></div>
+  </section>
+
+  <!-- ==================== SECTION 3: CORE SECTOR PANORAMA & INSIGHTS ==================== -->
+  <div class="sec-hdr">
+    <h2 class="serif">三、加密全赛道全景图与实时资金流向推演</h2>
+    <span class="sec-sub">覆盖公链 L1/L2、稳定币、DeFi/DEX、衍生品 Perp、RWA、DeAI 与隐私赛道</span>
+  </div>
+
+  <section class="macro-grid" id="macroGrid"></section>
+
+  <section class="insights-box" id="insightsBox">
+    <div class="insights-hdr">
+      <div class="insights-title">
+        <span>赛道强弱与资金流向要点（基于实时返回数据自动推演）</span>
+        <span class="tag-live" id="insightsSyncBadge">等待同步...</span>
+      </div>
+      <button onclick="renderInsights(true)">↻ 立即重算结论</button>
+    </div>
+    <ul class="insights-list" id="insightsList">
+      <li>正在拉取实时链上与行情数据，完成后自动生成 5 条赛道强弱与资金流向要点...</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="card-bar">
+      <div class="btn-row">
+        <button id="tabSectors" class="btn-active" onclick="setPanoTab('sectors')">链上 TVL 赛道占比</button>
+        <button id="tabChains" onclick="setPanoTab('chains')">公链 L1/L2 格局</button>
+        <button id="tabCG" onclick="setPanoTab('cg')">CoinGecko 市值赛道</button>
+        <button id="tabPerps" onclick="setPanoTab('perps')">衍生品 OI 与稳定币净流</button>
+        <button id="tabPQC" onclick="setPanoTab('pqc')">🛡 PQC 抗量子赛道</button>
+      </div>
+      <span style="font-size:11px;color:var(--muted);" id="panoSubtitle">点击右侧表头可按规模、占比或涨跌幅排序</span>
+    </div>
+    <div class="pano-layout">
+      <div class="pano-bars" id="panoBars"></div>
+      <div class="table-wrap" id="panoTableWrap"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: FOUR KEY CHAINS INSTITUTIONAL MONITOR ==================== -->
+  <div class="sec-hdr">
+    <h2 class="serif">四、四大重点公链机构深度监测（Robinhood Chain · Arc · Tempo · Hyperliquid HIP-3）</h2>
+    <span class="sec-sub">实时链上接口（DeFiLlama / Hyperliquid perpDexs） + 公开投研专项监测指标对齐</span>
+  </div>
+
+  <section class="card">
+    <div class="card-bar">
+      <strong style="color:var(--navy);font-size:12px;">四链核心指标横向实时对比总表</strong>
+      <span style="font-size:11px;color:var(--muted);">口径区分：链基础设施 Gas/Sequencer 费用 vs 协议应用收入 vs 稳定币底池</span>
+    </div>
+    <div class="table-wrap" id="fourChainsSummary"></div>
+  </section>
+
+  <section class="chains-grid">
+    <!-- 4.1 Robinhood Chain -->
+    <article class="chain-card" id="cardRobinhood"></article>
+    <!-- 4.2 Arc (Circle) -->
+    <article class="chain-card" id="cardArc"></article>
+    <!-- 4.3 Tempo (Stripe x Paradigm) -->
+    <article class="chain-card" id="cardTempo"></article>
+    <!-- 4.4 Hyperliquid L1 + HIP-3 -->
+    <article class="chain-card" id="cardHyperliquid"></article>
+  </section>
+
+  <!-- ==================== SECTION 5: PQC SECTOR, TOKENS & COMPANIES ==================== -->
+  <div class="sec-hdr" id="secPqc">
+    <h2 class="serif">五、后量子密码（PQC）全赛道深度监测（细分代币 · 上市公司 · 生态迁移）</h2>
+    <span class="sec-sub">CoinGecko Quantum-Resistant 实时代币 + Yahoo Finance 美股实时基本面 + Bitget Wallet (BGW) 与公开行业进展</span>
+  </div>
+
+  <section class="macro-grid" id="pqcKpiGrid"></section>
+
+  <section class="card" id="secPqcCard">
+    <div class="card-bar">
+      <div class="btn-row">
+        <button id="pqcTabTokens" class="btn-active" onclick="setPqcTab('tokens')">细分代币矩阵（加密 PQC 实时）</button>
+        <button id="pqcTabEquities" onclick="setPqcTab('equities')">上市 PQC 与量子公司（美股实时）</button>
+        <button id="pqcTabEco" onclick="setPqcTab('eco')">一级未上市标杆 &amp; BGW / 公链迁移</button>
+      </div>
+      <span style="font-size:11px;color:var(--muted);" id="pqcSubtitle">覆盖 NIST FIPS 203/204/205 · 原生抗量子链 · 美股量子安全/算力威胁侧 · BGW 概念进展</span>
+    </div>
+    <div class="legend-bar" id="pqcFilterBar"></div>
+    <div id="pqcMainBody"></div>
+  </section>
+
+  <!-- ==================== SECTION 6: PUBLIC SNAPSHOT & AUTO-SYNC BAR ==================== -->
+  <section class="bottom-sync-bar">
+    <div class="sync-meta">
+      <div class="sync-meta-title">公开实盘快照 &amp; GitHub Actions 自动同步（只读公开版）</div>
+      <div class="sync-meta-sub" id="syncTelemetry">公开快照加载中... 支持导出或导入 .json 实盘快照进行本地核验，或直接拖入页面恢复。</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="exportSnapshotFile()">⬇ 导出实盘快照 (.json)</button>
+      <button onclick="triggerSnapshotImport()">⬆ 导入 / 恢复快照</button>
+      <button onclick="clearLocalCacheAndRebuild()">↻ 重置为最新云端快照</button>
+    </div>
+  </section>
+
+  <footer class="provenance-foot">
+    <strong>数据溯源与口径声明：</strong>实时价格与历史日线来自 Hyperliquid L1 (<code>api.hyperliquid.xyz/info</code>) 与 DeFiLlama Coins (<code>coins.llama.fi</code>)；链上 TVL、公链格局、稳定币供应与净流、四链 DEX 成交量与基础设施费用/收入来自 DeFiLlama 公开 API (<code>api.llama.fi</code> / <code>stablecoins.llama.fi</code>)；全球总市值、市值赛道分类与 PQC 抗量子细分代币矩阵拉取 CoinGecko (<code>api.coingecko.com/api/v3</code>，遇 HTTP 429 自动保留其余实时源与定时快照，绝不使用伪造数据)；第五板块美股 PQC 与量子算力公司股价、市值、EV、TTM 营收与现金流数据由 GitHub Actions 每 30 分钟从 Yahoo Finance (<code>query1.finance.yahoo.com</code>) 定时同步至公开实盘快照。第四板块标注 <code>[公开投研基线]</code> 及第五板块标注 <code>[公开融资基线]</code> / <code>[公开行业进展]</code> 的指标源自公开投研数据、Dealroom/PitchBook 公开融资台账与 Bitget Wallet (BGW) 等官方公告（如 Stockyard 203 只股票代币、StableFX 7d $18.7M、x402 2.32 亿笔、MPP 350 万笔、Tempo 年化 $3.0B TPV、BGW 14 链 EIP-7702 抗量子架构）。
+  </footer>
+</div>
+
+<!-- EMBEDDED_SNAPSHOT_SLOT -->
+<script>
+(function () {
+  'use strict';
+
+  // ==================== 1. CONSTANTS & STATE ====================
+  const KEY_ASSETS = [
+    { id: 'coingecko:bitcoin',     sym: 'BTC',  hlCoin: 'BTC',  name: 'Bitcoin',     color: '#0F2537' },
+    { id: 'coingecko:ethereum',    sym: 'ETH',  hlCoin: 'ETH',  name: 'Ethereum',    color: '#2563EB' },
+    { id: 'coingecko:solana',      sym: 'SOL',  hlCoin: 'SOL',  name: 'Solana',      color: '#7C3AED' },
+    { id: 'coingecko:binancecoin', sym: 'BNB',  hlCoin: 'BNB',  name: 'BNB',         color: '#0891B2' },
+    { id: 'coingecko:zcash',       sym: 'ZEC',  hlCoin: 'ZEC',  name: 'Zcash',       color: '#D97706' },
+    { id: 'coingecko:hyperliquid', sym: 'HYPE', hlCoin: 'HYPE', name: 'Hyperliquid', color: '#059669' }
+  ];
+  const CURVE_ASSETS = KEY_ASSETS.filter(function (a) { return a.sym !== 'HYPE'; });
+
+  const CURVE_EVENTS = [
+    { id: '①', date: '2025-04-07', text: '全球关税冲击引发风险资产急挫，BTC 回踩 ~$75K 阶段低点后开启反转' },
+    { id: '②', date: '2025-07-18', text: '美国《GENIUS 稳定币法案》签署生效，合规稳定币与链上美债加速扩张' },
+    { id: '③', date: '2025-10-06', text: 'BTC 创周期峰值 (~$126K)，随后 10-11 爆发高杠杆连环清算拐点' },
+    { id: '④', date: '2026-02-05', text: '宏观流动性紧缩，BTC 较前高回撤腰斩，主流公链进入去杠杆寻底' },
+    { id: '⑤', date: '2026-06-02', text: 'AI 审计发现 Zcash 旧池漏洞并闪电封堵（7-28 上线 Ironwood）；07-01 Robinhood Chain 主网上线' },
+    { id: '⑥', date: '2026-08-25', text: '灰度 Zcash ETF (ZCSH) 登陆纽交所 Arca；09-16 Circle Arc 主网上线' },
+    { id: '⑦', date: '2026-11-03', text: '10-29 头部交易所热钱包安全冲击 & 11-03 美国中期选举重塑监管预期' },
+    { id: '⑧', date: '2026-12-03', text: '后量子密码学风险警示引发主流币波动；抗量子隐私叙事支撑 ZEC 独立行情' }
+  ];
+
+  const PIE_COLORS = ['#0F2537', '#1E3A8A', '#2563EB', '#059669', '#D97706', '#0891B2', '#64748B'];
+  const CACHE_KEY = 'crypto_panorama_v6_snapshot';
+  const LEGACY_CACHE_KEYS = ['crypto_panorama_v5_snapshot', 'crypto_panorama_v4_snapshot'];
+  const IDB_NAME = 'CryptoPanoramaDB';
+  const IDB_STORE = 'snapshots';
+  const WARM_TTL_MS = 15 * 60 * 1000;
+  const LIVE_TICK_MS = 30 * 1000;
+  const IS_LOCAL_SERVER = false;
+  const LOCAL_BACKEND_AVAILABLE = false;
+  const PROXY_ALLOWED_HOSTS = {
+    'api.coingecko.com': true,
+    'api.llama.fi': true,
+    'coins.llama.fi': true,
+    'stablecoins.llama.fi': true,
+    'api.hyperliquid.xyz': true
+  };
+
+  // Verified public research baselines (strictly labeled as baselines, never fake live data)
+  const RESEARCH_BASELINES = {
+    robinhood: {
+      stockCountSept: 203,
+      stockCountCurrent: 203,
+      stockMcapNote: '$147.2M–$156.7M (Distributed) + $23M (Classic)',
+      stockDomNote: '~3.87% 全球代币化股票占比',
+      stockPoolsNote: '432 个股票计价池 · 锁 17.2% 浮筹 · 贡献 31.3% 股票 DEX 成交 (DeFi Prime)',
+      creditNote: 'Morpho Earn ~$177M (7,425 地址) · 股票抵押融资 ~$942K (利用率 ~90%，渗透率 <1%)',
+      feeSplitNote: 'Arbitrum Orbit 排序器净收入留存阶梯：≤$50M 50% → ≤$150M 70% → >$150M 85%（AEP 10% 分成）'
+    },
+    arc: {
+      stableFxNote: 'StableFX 7d $18.7M (+176% WoW) · EURC/USDC 占 94.65% · P50 点差 0 bps (Florin 11/05)',
+      agentNote: 'x402 累计 2.32 亿笔 / $5,400 万（99.3% USDC 结算）· Circle Agent Stack 900+ 付费服务（需剔除 Gamed 刷量）',
+      dualBucketNote: '现金盒 (USDC 支付/Gas 不付息) + 生息盒 (BlackRock BUIDL / Circle USYC / JTRSY)',
+      tokenNote: '原生币 ARC (100亿总量)：无论用何资产付 Gas，区块结算强制买入 ARC 并分配质押者+永久销毁'
+    },
+    tempo: {
+      fundingNote: 'Stripe × Paradigm 孵化 · 独立融资 $500M @ $5B 估值 · 2026-03-18 主网上线',
+      mppNote: 'MPP 机器支付协议累计 350 万笔 / ~$500K（单笔 $0.14）· 接入 100+ 模型与数据服务商',
+      instNote: 'Collison 披露年化支付额 ~$3.0B（Deel / Meta 全球支付采用）· TIP-20 原生 ISO 20022 备注 + 支付专用车道',
+      econNote: '零原生代币：费用经内置 Fee AMM 以稳定币直接付验证者，协议链层不留存代币价值，赋能 Bridge/Stripe 生态'
+    },
+    hyperliquid: {
+      rwaThesisNote: 'RWA Perp 成交约为现货代币化的 ~35× · 500k HYPE (~$34M) 开桌日均盈亏线 $134M–$528M',
+      hip4Note: 'HIP-4 全额抵押 Outcome Markets 已上主网（预测市场 + 有界期权），与 HIP-3 共享统一保证金账本',
+      preIpoNote: 'trade.xyz 已推出 SpaceX / Cerebras / SKHynix 等 Pre-IPO 永续并与 HPC 向 SEC 提交 IPOP 意见书'
+    }
+  };
+
+  // PQC constituent classification & mechanism notes (all numeric market metrics come live from CoinGecko)
+  const PQC_TOKEN_META = {
+    'quantum-resistant-ledger': { tier: 'native', tierLabel: '原生 PQC L1', mech: 'XMSS 哈希签名 (NIST SP 800-208)，2018 创世抗量子' },
+    'abelian':                  { tier: 'native', tierLabel: '原生 PQC L1', mech: '格密码 (Lattice) + 零知识隐私 PoW L1' },
+    'quantus':                  { tier: 'native', tierLabel: '原生 PQC L1', mech: 'ML-DSA 格密码签名与抗量子冷钱包' },
+    'cellframe':                { tier: 'native', tierLabel: '原生 PQC L1', mech: '多算法可插拔 PQC (Dilithium / Falcon / SPHINCS+)' },
+    'mochimo':                  { tier: 'native', tierLabel: '原生 PQC L1', mech: 'WOTS+ 一次性哈希签名 PoW 公链' },
+    'tidecoin':                 { tier: 'native', tierLabel: '原生 PQC L1', mech: 'Falcon-512 后量子 UTXO 签名' },
+    'ozone-chain':              { tier: 'native', tierLabel: '原生 PQC L1', mech: '量子随机数 (QRNG) + 抗量子 EVM 公链' },
+    'quantumcoin':              { tier: 'native', tierLabel: '原生 PQC L1', mech: '哈希/混合后量子签名链' },
+    'qustream':                 { tier: 'native', tierLabel: '原生 PQC L1', mech: '抗量子加密通信与节点网络' },
+    'parano1d':                 { tier: 'native', tierLabel: '原生 PQC L1', mech: '抗量子隐私交易协议' },
+    'minima':                   { tier: 'native', tierLabel: '原生 PQC L1', mech: '移动端全节点 + WOTS 抗量子签名' },
+    'verona':                   { tier: 'native', tierLabel: '原生 PQC L1', mech: '后量子密码学实验公链' },
+    'algorand':                 { tier: 'hybrid', tierLabel: '混合/已上线 PQC', mech: 'Falcon 格密码 State Proofs 锚定历史防量子重写' },
+    'starknet':                 { tier: 'hybrid', tierLabel: '混合/已上线 PQC', mech: 'STARK 纯哈希证明抗量子 + 账户抽象支持 PQC 签名' },
+    'nervos-network':           { tier: 'hybrid', tierLabel: '混合/已上线 PQC', mech: 'RISC-V 虚拟机抽象密码学，原生支持切换 SPHINCS+' },
+    'qanplatform':              { tier: 'hybrid', tierLabel: '混合/已上线 PQC', mech: 'NIST ML-DSA (Dilithium) 兼容 EVM 公链' },
+    'naoris':                   { tier: 'hybrid', tierLabel: '混合/已上线 PQC', mech: '去中心化后量子网络安全网格 (dPoSec)' },
+    'mind-network':             { tier: 'hybrid', tierLabel: '混合/已上线 PQC', mech: '全同态加密 (FHE) + 格密码抗量子 AI/Restaking 隐私层' },
+    'qubic-network':            { tier: 'hybrid', tierLabel: '混合/已上线 PQC', mech: 'AI 算力 + 混合抗量子验证路线' },
+    'iota':                     { tier: 'hybrid', tierLabel: '混合/已上线 PQC', mech: 'Winternitz 一次性哈希签名与抗量子账本经验' },
+    'zcash':                    { tier: 'roadmap', tierLabel: '隐私/迁移路线', mech: '现状 secp256k1/Jubjub；路线图含 ZIP-2005 (Ironwood) 与 Bonsai PQC' },
+    'near':                     { tier: 'roadmap', tierLabel: '隐私/迁移路线', mech: '链抽象 / MPC 账户架构，抗量子签名迁移路线' },
+    'bittensor':                { tier: 'roadmap', tierLabel: '隐私/迁移路线', mech: '去中心化 AI 子网；CoinGecko Quantum-Resistant 权重标的' },
+    'injective-protocol':       { tier: 'roadmap', tierLabel: '隐私/迁移路线', mech: 'Cosmos 金融公链；CoinGecko Quantum-Resistant 收录标的' }
+  };
+
+  // Verified private VC & ecosystem migration baselines (strictly labeled [公开融资基线] / [公开行业进展])
+  const PQC_PRIVATE_BENCHMARKS = [
+    { name: 'SandboxAQ', stage: 'D+轮 / 商业化', funding: '~$1.98B 累计（含 2026-06 美商务部 $500M 合作）', valuation: '$5.6B–$5.75B', investors: 'Nvidia, Google, Eric Schmidt, In-Q-Tel', focus: 'AI + 量子企业密码发现与自动迁移平台（占全球纯 PQC 融资约 78%）' },
+    { name: 'PQShield', stage: 'Series B', funding: '$37M (2024-06)', valuation: '未披露', investors: 'Addition, Oxford Science Enterprises', focus: '牛津背景 NIST 算法库（ML-KEM / ML-DSA / SLH-DSA）及芯片安全 IP 核' },
+    { name: 'EigenQ', stage: '早期大额轮', funding: '$45M (2025-2026)', valuation: '未披露', investors: '防务与硬科技基金', focus: '抗量子安全硬件与加密基础设施全栈方案' },
+    { name: 'QuSecure', stage: 'Series A', funding: '$28M (2025-02)', valuation: '未披露', investors: '政府与防务机构资本', focus: 'QuProtect 企业/军工 PQC 编排与美空军 TLS 1.3 迁移试点' },
+    { name: 'QNu Labs', stage: 'Series A', funding: '$24M (2026-09)', valuation: '未披露', investors: '政府及亚太产业资本', focus: '量子随机数 (QRNG) + PQC + QKD 混合安全基础设施' },
+    { name: 'Project Eleven', stage: 'Series A', funding: '$20M (2026-01)', valuation: '已披露估值轮', investors: 'Castle Island Ventures 领投', focus: '专注比特币与数字资产网络的抗量子暴露审计与迁移工具 (Yellowpages)' },
+    { name: 'CryptoNext Security', stage: '成长轮', funding: '>€13M', valuation: '未披露', investors: '法国与欧洲主权安全资本', focus: '密码敏捷库（Crypto-agility）服务欧洲银行与国防机构' },
+    { name: 'Q.security', stage: 'Seed', funding: '$11.5M (2026-11)', valuation: '未披露', investors: 'Castle Island, Coinbase Ventures, NY Life Ventures', focus: 'AI 原生企业级 PQC 风险发现与自动化修复编排平台' }
+  ];
+
+  const PQC_ECOSYSTEM_MIGRATION = [
+    { entity: 'Bitget Wallet (BGW) & Bitget', role: '钱包 / 托管与概念矩阵', status: '已上线 14 链 EIP-7702', note: '2026-12-04 在 14 条 EVM 链上线 EIP-7702 多算法抗量子签名架构；成立博士领衔 Quantum-Resilient Research Lab 追踪 BitVM / QSB / PQB，并上线 PQC 概念专区与多链兑换。' },
+    { entity: 'Ethereum (ETH)', role: '主流智能合约 L1', status: '推进 2026-12-08 测试网', note: 'Vitalik 积极主导，计划于 2026-12-08 启动后量子测试网（创世块直接搭载抗量子签名），工程推进节奏显著快于比特币。' },
+    { entity: 'Bitcoin (BTC)', role: '数字黄金 / 储值核心', status: '2027-01 提交 PQC 正式草案', note: '约 35.4% 流通量 (~712 万 BTC) 公钥已因复用暴露；9 位核心开发者于 12-03 宣布 2027 年 1 月底提交抗量子签名提案；Fireblocks PQB 提供无需分叉的哈希+ECDSA 混合过渡方案。' },
+    { entity: 'Zcash (ZEC)', role: '抗量子隐私叙事核心', status: 'ZIP-2005 / Bonsai 研发中', note: '当前仍为 secp256k1 / Jubjub；7-28 已上线 Ironwood 修复旧池漏洞，路线图含 ZIP-2005 量子可恢复性与 Bonsai PQC；12 月因抗量子叙事获资金独立配置。' },
+    { entity: 'Solana & Hyperliquid', role: '高性能 L1 / 链上清算所', status: '加速抗量子路线声明', note: '当前采用 Ed25519 / ECDSA；12 月相继表态加速后量子路线，Solana 社区已开展 Winternitz Vaults 一次性哈希签名实验。' },
+    { entity: 'OKX & Binance', role: '头部 CEX / 钱包生态', status: '各自承诺 $1,000 万专项基金', note: '2026-12-05 宣布各投入 $1,000 万加速钱包、开放托管与行业后量子安全研究迁移。' }
+  ];
+
+  const PQC_CATALYST_TIMELINE = [
+    { date: '2026-11-30', text: 'Anthropic 发布 AI 发现部分结构化格密码理论弱点论文（未波及现行椭圆曲线即时破解，非结构化格信心反升）' },
+    { date: '2026-12-02', text: '美国 NSA 发布 PP-26-4956 指引催促加速 CNSA 2.0 迁移；Amazon/Apple/Google/Microsoft/OpenAI/Anthropic/Cloudflare/Oracle 联合声明支持 NIST PQC' },
+    { date: '2026-12-03 ~ 12-04', text: '9 位 BTC 开发者承诺 2027-01 交 PQC 提案；Bitget Wallet 14 链部署 EIP-7702 PQC 并设量子安全实验室；美股 LAES/ARQQ/BTQ 单日暴涨' },
+    { date: '2026-12-05 ~ 12-08', text: 'Anthropic 与 OpenAI 联合澄清无即时破译威胁；OKX/Binance 各投 $1,000 万 PQC 基金；以太坊推进 12-08 后量子测试网' }
+  ];
+
+  const STATE = {
+    loading: false,
+    tickingLive: false,
+    hktTime: '—',
+    hktShort: '—',
+    warmUpdatedAt: 0,
+    coldUpdatedAt: 0,
+    lastDeltaDaysFetched: 0,
+    snapshotKb: '0.0',
+    serverSyncStatus: '',
+    serverSnapshotPath: '',
+    serverSnapshotTime: '',
+    serverSnapshotBytes: 0,
+    boundFileHandle: null,
+    boundFileName: '',
+    curveEngine: '初始化中',
+    curveRange: 'lastYear',     // 'lastYear' | 'rolling1y'
+    priceChartMode: 'lanes',    // 'lanes' | 'overlay'
+    autoLiveTick: true,
+    visibleCurves: { BTC: true, ETH: true, SOL: true, BNB: true, ZEC: true },
+    activeEventIdx: -1,
+    lockedEventIdx: -1,
+    panoTab: 'sectors',
+    sortCol: 'value',
+    sortDir: 'desc',
+    hip3Metric: 'vol24h',       // 'vol24h' | 'oi'
+    prices: {},
+    charts7d: {},
+    charts1y: {},
+    macro: {
+      totalTvl: 0,
+      tvlChg1d: null,
+      stableTotal: 0,
+      stableChg1d: 0,
+      stableChg7d: 0,
+      stableChg7dPct: null,
+      hlOi: 0,
+      hlVol24h: 0,
+      hlFunding: {},
+      cgMcap: null,
+      cgChg24h: null,
+      cgBtcDom: null
+    },
+    sectors: [],
+    topChains: [],
+    cgCategories: [],
+    cgError: '',
+    topStables: [],
+    topHlPerps: [],
+    chains4: {
+      robinhood: { tvl: null, dex24h: null, dex7d: null, fees24h: null, rev24h: null, fees7d: null, rev7d: null, stableTotal: null, stablePie: [], topProtos: [] },
+      arc:       { tvl: null, dex24h: null, dex7d: null, fees24h: null, rev24h: null, stableTotal: null, stablePie: [], topProtos: [] },
+      tempo:     { tvl: null, dex24h: null, dex7d: null, fees24h: null, rev24h: null, stableTotal: null, stablePie: [], topProtos: [] },
+      hyperliquid: { tvl: null, dex24h: null, perp24h: null, fees24h: null, rev24h: null, fees7d: null, rev7d: null, stableTotal: null, stablePie: [] }
+    },
+    hip3: {
+      totalVol24h: 0,
+      totalOi: 0,
+      dexList: [],
+      xyzTopMarkets: []
+    },
+    pqc: {
+      tab: 'tokens',
+      tokenFilter: 'all',
+      tokenSortCol: 'mcap',
+      tokenSortDir: 'desc',
+      eqFilter: 'all',
+      eqSortCol: 'marketCap',
+      eqSortDir: 'desc',
+      category: null,
+      tokens: [],
+      equities: [],
+      tokensUpdatedAt: 0,
+      equitiesUpdatedAt: 0,
+      tokenError: '',
+      equityError: ''
+    }
+  };
+
+  // ==================== 2. FORMATTERS & TIME HELPERS ====================
+  function getLastYearNumber() {
+    return new Date(Date.now() + 8 * 3600000).getUTCFullYear() - 1;
+  }
+  function getLastYearStartSec() {
+    return Math.floor(Date.UTC(getLastYearNumber(), 0, 1, 0, 0, 0) / 1000);
+  }
+  function getRolling1YStartSec() {
+    const nowUtcDay = Math.floor(Date.now() / 86400000) * 86400;
+    return nowUtcDay - 365 * 86400;
+  }
+  function getActiveCurveStartSec() {
+    return STATE.curveRange === 'rolling1y' ? getRolling1YStartSec() : getLastYearStartSec();
+  }
+  function getActiveRangeLabel() {
+    const sDate = new Date(getActiveCurveStartSec() * 1000).toISOString().slice(0, 10);
+    return STATE.curveRange === 'rolling1y'
+      ? ('去年同日至今 (' + sDate + ' → 今)')
+      : ('去年至今 (' + sDate + ' → 今)');
+  }
+
+  function getHktString(dateObj) {
+    const d = dateObj || new Date();
+    try {
+      const fmt = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Hong_Kong',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: false
+      });
+      const parts = {};
+      fmt.formatToParts(d).forEach(function (p) { parts[p.type] = p.value; });
+      const full = parts.year + '-' + parts.month + '-' + parts.day + ' ' + parts.hour + ':' + parts.minute + ':' + parts.second + ' HKT';
+      const short = parts.hour + ':' + parts.minute + ':' + parts.second + ' HKT';
+      return { full: full, short: short };
+    } catch (e) {
+      const hkt = new Date(d.getTime() + 8 * 3600000);
+      const iso = hkt.toISOString();
+      return { full: iso.slice(0, 10) + ' ' + iso.slice(11, 19) + ' HKT', short: iso.slice(11, 19) + ' HKT' };
+    }
+  }
+
+  function fmtPx(v) {
+    if (v === null || v === undefined || !Number.isFinite(Number(v)) || Number(v) <= 0) return '—';
+    const n = Number(v);
+    if (n >= 10000) return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+    if (n >= 100) return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (n >= 1) return '$' + n.toFixed(2);
+    return '$' + n.toFixed(4);
+  }
+
+  function fmtUsd(v, signed) {
+    if (v === null || v === undefined || !Number.isFinite(Number(v))) return '—';
+    const n = Number(v);
+    const abs = Math.abs(n);
+    const sign = n < 0 ? '-' : (signed && n > 0 ? '+' : '');
+    if (abs >= 1e12) return sign + '$' + (abs / 1e12).toFixed(2) + 'T';
+    if (abs >= 1e9)  return sign + '$' + (abs / 1e9).toFixed(2) + 'B';
+    if (abs >= 1e6)  return sign + '$' + (abs / 1e6).toFixed(2) + 'M';
+    if (abs >= 1e3)  return sign + '$' + (abs / 1e3).toFixed(1) + 'K';
+    return sign + '$' + abs.toFixed(0);
+  }
+
+  function fmtPct(v, decimals) {
+    if (v === null || v === undefined || !Number.isFinite(Number(v))) return '—';
+    const n = Number(v);
+    const d = typeof decimals === 'number' ? decimals : 2;
+    return (n > 0 ? '+' : '') + n.toFixed(d) + '%';
+  }
+
+  function escHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el.__t);
+    el.__t = setTimeout(function () { el.classList.remove('show'); }, 3200);
+  }
+
+  function setPill(id, cls, text) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.className = 'pill' + (cls ? ' ' + cls : '');
+    const spans = el.querySelectorAll('span');
+    if (spans.length >= 2) spans[1].textContent = text;
+  }
+
+  // ==================== 3. NETWORK FETCHERS (DIRECT PUBLIC API, ZERO CUSTOM HEADERS ON GET) ====================
+  async function fetchJsonOnce(url, options, timeoutMs) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 11000) : null;
+    try {
+      const opts = options ? Object.assign({}, options) : {};
+      if (ctrl) opts.signal = ctrl.signal;
+      const resp = await fetch(url, opts);
+      if (!resp.ok) {
+        return { __error: 'HTTP ' + resp.status, status: resp.status };
+      }
+      return await resp.json();
+    } catch (e) {
+      return {
+        __error: e && e.name === 'AbortError' ? 'TIMEOUT' : (e && e.message ? e.message : 'NET_ERR'),
+        __netErr: true
+      };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function safeFetch(url, options, timeoutMs) {
+    return fetchJsonOnce(url, options, timeoutMs);
+  }
+
+  async function postHyperliquid(bodyObj, timeoutMs) {
+    return safeFetch('https://api.hyperliquid.xyz/info', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(bodyObj)
+    }, timeoutMs || 10000);
+  }
+
+  // ==================== 4. INDEXEDDB + LOCALSTORAGE PERSISTENCE & SNAPSHOTS ====================
+  function openIdb() {
+    return new Promise(function (resolve) {
+      if (!window.indexedDB) return resolve(null);
+      try {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = function () {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  async function idbGet(key) {
+    const db = await openIdb();
+    if (!db) return null;
+    return new Promise(function (resolve) {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = function () { resolve(req.result || null); };
+        req.onerror = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  async function idbSet(key, val) {
+    const db = await openIdb();
+    if (!db) return false;
+    return new Promise(function (resolve) {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(val, key);
+        tx.oncomplete = function () { resolve(true); };
+        tx.onerror = function () { resolve(false); };
+      } catch (e) { resolve(false); }
+    });
+  }
+
+  async function idbDelete(key) {
+    const db = await openIdb();
+    if (!db) return;
+    return new Promise(function (resolve) {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(key);
+        tx.oncomplete = function () { resolve(); };
+        tx.onerror = function () { resolve(); };
+      } catch (e) { resolve(); }
+    });
+  }
+
+  function getWindowSeries(sym) {
+    const startSec = getActiveCurveStartSec();
+    const raw = STATE.charts1y[sym] || [];
+    const sliced = raw.filter(function (pt) { return pt && pt.t >= startSec - 43200 && pt.p > 0; });
+    return sliced.length >= 2 ? sliced : raw;
+  }
+
+  function getVisibleCurveEvents() {
+    const startSec = getActiveCurveStartSec() - 5 * 86400;
+    return CURVE_EVENTS.filter(function (ev) {
+      const es = Math.floor(new Date(ev.date + 'T00:00:00Z').getTime() / 1000);
+      return es >= startSec;
+    });
+  }
+
+  function buildAiDigestHeader() {
+    const assetsDigest = {};
+    const rangeTag = STATE.curveRange === 'rolling1y' ? '近1年' : (getLastYearNumber() + '至今');
+    KEY_ASSETS.forEach(function (a) {
+      const p = STATE.prices[a.sym] || {};
+      const c1 = getWindowSeries(a.sym);
+      const ret = (c1.length >= 2 && c1[0].p > 0 && p.price > 0) ? fmtPct(((p.price / c1[0].p) - 1) * 100) : 'N/A';
+      assetsDigest[a.sym] = fmtPx(p.price) + ' (24h ' + fmtPct(p.chg24) + (a.sym !== 'HYPE' ? ', ' + rangeTag + ' ' + fmtPx(c1[0] && c1[0].p) + '->' + fmtPx(p.price) + ' ' + ret : '') + ')';
+    });
+    const xyz = STATE.hip3.dexList.find(function (d) { return d.name.toLowerCase().indexOf('xyz') >= 0; });
+    const pqcTokens = STATE.pqc.tokens || [];
+    const pqcTotalMcap = pqcTokens.reduce(function (s, t) { return s + (Number(t.mcap) || 0); }, 0);
+    const pqcExZec = pqcTokens.filter(function (t) { return t.id !== 'zcash'; }).reduce(function (s, t) { return s + (Number(t.mcap) || 0); }, 0);
+    const pqcPureEq = (STATE.pqc.equities || []).filter(function (e) { return e.group === 'pqc_pure' && e.price > 0; }).map(function (e) {
+      return e.symbol + ' ' + fmtPx(e.price) + ' (5d ' + fmtPct(e.chg5dPct) + ')';
+    });
+    return {
+      anchor: 'CRYPTO_PANORAMA_SNAPSHOT',
+      schema: 'crypto_panorama_public_v6',
+      cutoff_hkt: STATE.hktTime,
+      assets: assetsDigest,
+      macro: {
+        defi_tvl: fmtUsd(STATE.macro.totalTvl),
+        stablecoin_mcap: fmtUsd(STATE.macro.stableTotal),
+        stable_7d_flow: fmtUsd(STATE.macro.stableChg7d, true) + ' (' + fmtPct(STATE.macro.stableChg7dPct) + ')',
+        hl_oi: fmtUsd(STATE.macro.hlOi),
+        hl_vol_24h: fmtUsd(STATE.macro.hlVol24h)
+      },
+      four_chains: {
+        robinhood: { tvl: fmtUsd(STATE.chains4.robinhood.tvl), dex24h: fmtUsd(STATE.chains4.robinhood.dex24h), fees24h: fmtUsd(STATE.chains4.robinhood.fees24h), stables: fmtUsd(STATE.chains4.robinhood.stableTotal) },
+        arc: { tvl: fmtUsd(STATE.chains4.arc.tvl), dex24h: fmtUsd(STATE.chains4.arc.dex24h), stables: fmtUsd(STATE.chains4.arc.stableTotal) },
+        tempo: { tvl: fmtUsd(STATE.chains4.tempo.tvl), dex24h: fmtUsd(STATE.chains4.tempo.dex24h), stables: fmtUsd(STATE.chains4.tempo.stableTotal) },
+        hyperliquid: { tvl: fmtUsd(STATE.chains4.hyperliquid.tvl), perp24h: fmtUsd(STATE.chains4.hyperliquid.perp24h), rev24h: fmtUsd(STATE.chains4.hyperliquid.rev24h), hip3_vol24h: fmtUsd(STATE.hip3.totalVol24h), xyz_share: (xyz && STATE.hip3.totalVol24h > 0) ? ((xyz.vol24h / STATE.hip3.totalVol24h) * 100).toFixed(1) + '%' : 'N/A' }
+      },
+      pqc: {
+        tokens_count: pqcTokens.length,
+        sector_mcap: fmtUsd((STATE.pqc.category && STATE.pqc.category.market_cap) || pqcTotalMcap),
+        ex_zec_mcap: fmtUsd(pqcExZec),
+        pure_equities: pqcPureEq.length ? pqcPureEq.join(' | ') : 'N/A'
+      }
+    };
+  }
+
+  function buildLightweightSnapshot() {
+    // Strip mutable live tail before persisting cold candles
+    const clean1y = {};
+    CURVE_ASSETS.forEach(function (a) {
+      clean1y[a.sym] = (STATE.charts1y[a.sym] || []).filter(function (pt) { return pt && !pt.isLiveTail && pt.p > 0; }).map(function (pt) {
+        return { t: pt.t, p: Number(pt.p) };
+      });
+    });
+    const clean7d = {};
+    KEY_ASSETS.forEach(function (a) {
+      clean7d[a.sym] = (STATE.charts7d[a.sym] || []).filter(function (pt) { return pt && !pt.isLiveTail && pt.p > 0; }).map(function (pt) {
+        return { t: pt.t, p: Number(pt.p) };
+      });
+    });
+
+    return {
+      ai_digest: buildAiDigestHeader(),
+      meta: {
+        savedAt: Date.now(),
+        hktTime: STATE.hktTime,
+        warmUpdatedAt: STATE.warmUpdatedAt,
+        coldUpdatedAt: STATE.coldUpdatedAt,
+        curveEngine: STATE.curveEngine
+      },
+      prices: STATE.prices,
+      macro: STATE.macro,
+      sectors: STATE.sectors,
+      topChains: STATE.topChains,
+      cgCategories: STATE.cgCategories,
+      topStables: STATE.topStables,
+      topHlPerps: STATE.topHlPerps,
+      chains4: STATE.chains4,
+      hip3: STATE.hip3,
+      pqc: {
+        category: STATE.pqc.category,
+        tokens: STATE.pqc.tokens,
+        equities: STATE.pqc.equities,
+        tokensUpdatedAt: STATE.pqc.tokensUpdatedAt,
+        equitiesUpdatedAt: STATE.pqc.equitiesUpdatedAt
+      },
+      charts7d: clean7d,
+      charts1y: clean1y
+    };
+  }
+
+  async function persistLocalSnapshot() {
+    const snap = buildLightweightSnapshot();
+    const text = JSON.stringify(snap);
+    STATE.snapshotKb = (text.length / 1024).toFixed(1);
+    await idbSet(CACHE_KEY, snap);
+    try { localStorage.setItem(CACHE_KEY, text); } catch (e) {}
+    setPill('pillCache', 'ok', '云端快照: 已缓存 (' + STATE.snapshotKb + ' KB)');
+    updateSyncTelemetryUi();
+  }
+
+  function hydrateFromSnapshot(snap, sourceLabel) {
+    if (!snap || typeof snap !== 'object') return false;
+    if (snap.meta) {
+      STATE.hktTime = snap.meta.hktTime || STATE.hktTime;
+      STATE.warmUpdatedAt = snap.meta.warmUpdatedAt || 0;
+      STATE.coldUpdatedAt = snap.meta.coldUpdatedAt || 0;
+      if (snap.meta.curveEngine) STATE.curveEngine = snap.meta.curveEngine;
+    }
+    if (snap.prices) STATE.prices = Object.assign({}, snap.prices);
+    if (snap.macro) STATE.macro = Object.assign({}, STATE.macro, snap.macro);
+    if (Array.isArray(snap.sectors)) STATE.sectors = snap.sectors;
+    if (Array.isArray(snap.topChains)) STATE.topChains = snap.topChains;
+    if (Array.isArray(snap.cgCategories)) STATE.cgCategories = snap.cgCategories;
+    if (Array.isArray(snap.topStables)) STATE.topStables = snap.topStables;
+    if (Array.isArray(snap.topHlPerps)) STATE.topHlPerps = snap.topHlPerps;
+    if (snap.chains4) STATE.chains4 = Object.assign({}, STATE.chains4, snap.chains4);
+    if (snap.hip3) STATE.hip3 = Object.assign({}, STATE.hip3, snap.hip3);
+    if (snap.pqc && typeof snap.pqc === 'object') {
+      if (snap.pqc.category) STATE.pqc.category = snap.pqc.category;
+      if (Array.isArray(snap.pqc.tokens)) STATE.pqc.tokens = snap.pqc.tokens;
+      if (Array.isArray(snap.pqc.equities)) STATE.pqc.equities = snap.pqc.equities;
+      STATE.pqc.tokensUpdatedAt = snap.pqc.tokensUpdatedAt || 0;
+      STATE.pqc.equitiesUpdatedAt = snap.pqc.equitiesUpdatedAt || 0;
+    }
+    if (snap.charts7d) STATE.charts7d = snap.charts7d;
+    if (snap.charts1y) STATE.charts1y = snap.charts1y;
+
+    if (STATE.hktTime && STATE.hktTime.indexOf(' ') >= 0) {
+      STATE.hktShort = STATE.hktTime.split(' ').slice(1).join(' ');
+    }
+    try { STATE.snapshotKb = (JSON.stringify(snap).length / 1024).toFixed(1); } catch (e) {}
+    document.getElementById('hktClock').textContent = STATE.hktTime;
+    setPill('pillCache', 'ok', '云端快照: ' + sourceLabel + '秒开 (' + STATE.snapshotKb + ' KB)');
+
+    appendLiveEndpointToSeries(Math.floor(((snap.meta && snap.meta.savedAt) || Date.now()) / 1000));
+    updateLiveNowUi();
+    renderAllUi(false);
+    updateSyncTelemetryUi();
+    return true;
+  }
+
+  async function fetchRemoteStaticSnapshot() {
+    if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') return null;
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 4000) : null;
+    try {
+      const opts = ctrl ? { signal: ctrl.signal } : {};
+      const resp = await fetch('./data/snapshot.json?t=' + Math.floor(Date.now() / 60000), opts);
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && typeof data === 'object') return data;
+      }
+    } catch (e) {
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+    return null;
+  }
+
+  async function loadLocalSnapshot() {
+    const candidates = [];
+    const addCandidate = function (snap, label) {
+      if (snap && typeof snap === 'object' && snap.prices) {
+        const savedAt = Number((snap.meta && snap.meta.savedAt) || 0) || 0;
+        candidates.push({ snap: snap, label: label, savedAt: savedAt });
+      }
+    };
+
+    const [remoteSnap, idbSnap] = await Promise.all([
+      fetchRemoteStaticSnapshot(),
+      idbGet(CACHE_KEY)
+    ]);
+    addCandidate(remoteSnap, 'GitHub 云端实盘');
+    if (window.__EMBEDDED_VERIFIED_SNAPSHOT__) {
+      addCandidate(window.__EMBEDDED_VERIFIED_SNAPSHOT__, '页面内置实盘');
+    }
+    if (idbSnap) {
+      addCandidate(idbSnap, '本地缓存');
+    } else {
+      for (let i = 0; i < LEGACY_CACHE_KEYS.length; i++) {
+        const leg = await idbGet(LEGACY_CACHE_KEYS[i]);
+        if (leg) { addCandidate(leg, '本地缓存'); break; }
+      }
+    }
+    try {
+      let raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) {
+        for (let j = 0; j < LEGACY_CACHE_KEYS.length; j++) {
+          raw = localStorage.getItem(LEGACY_CACHE_KEYS[j]);
+          if (raw) break;
+        }
+      }
+      if (raw) addCandidate(JSON.parse(raw), '本地缓存');
+    } catch (e) {}
+
+    if (candidates.length) {
+      candidates.sort(function (a, b) { return b.savedAt - a.savedAt; });
+      const best = candidates[0];
+      idbSet(CACHE_KEY, best.snap);
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(best.snap)); } catch (e) {}
+      return hydrateFromSnapshot(best.snap, best.label);
+    }
+    setPill('pillCache', 'warn', '云端快照: 首次拉取建库中');
+    updateSyncTelemetryUi();
+    return false;
+  }
+
+  function updateSyncTelemetryUi() {
+    const el = document.getElementById('syncTelemetry');
+    if (!el) return;
+    const btcPts = (STATE.charts1y.BTC || []).filter(function (x) { return !x.isLiveTail; }).length;
+    const warmAgeMin = STATE.warmUpdatedAt ? Math.max(0, Math.round((Date.now() - STATE.warmUpdatedAt) / 60000)) : null;
+    const warmText = warmAgeMin === null ? '温数据待拉取' : ('温数据缓存 ' + warmAgeMin + 'm 前 (15m SWR)');
+    el.textContent = '已加载实盘快照 ' + STATE.snapshotKb + ' KB · 冷日线 ' + btcPts + ' 交易日 · ' + warmText + ' · 云端实盘快照 (GitHub Actions 每 30 分钟定时同步 · 访客只读)';
+  }
+
+  window.exportSnapshotFile = function () {
+    const snap = buildLightweightSnapshot();
+    const blob = new Blob([JSON.stringify(snap, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'crypto_panorama_snapshot.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    showToast('已导出 crypto_panorama_snapshot.json 实盘快照');
+  };
+
+  window.triggerSnapshotImport = function () {
+    const inp = document.getElementById('snapshotFileInput');
+    if (inp) { inp.value = ''; inp.click(); }
+  };
+
+  async function importSnapshotText(rawText, fileName) {
+    try {
+      const cleaned = rawText.trim().replace(/^\uFEFF/, '');
+      const jsonStart = cleaned.indexOf('{');
+      const snap = JSON.parse(jsonStart >= 0 ? cleaned.slice(jsonStart) : cleaned);
+      hydrateFromSnapshot(snap, '已导入 ' + (fileName || '快照'));
+      await persistLocalSnapshot();
+      showToast('已恢复快照并启动后台增量续传...');
+      refreshAll(false, 'hot');
+    } catch (e) {
+      showToast('导入失败：文件不是有效的全景快照 JSON/TXT');
+    }
+  }
+
+  window.clearLocalCacheAndRebuild = async function () {
+    try {
+      localStorage.removeItem(CACHE_KEY);
+      LEGACY_CACHE_KEYS.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) {}
+    await idbDelete(CACHE_KEY);
+    for (let i = 0; i < LEGACY_CACHE_KEYS.length; i++) await idbDelete(LEGACY_CACHE_KEYS[i]);
+    STATE.charts1y = {};
+    STATE.charts7d = {};
+    STATE.warmUpdatedAt = 0;
+    STATE.coldUpdatedAt = 0;
+    STATE.pqc.tokensUpdatedAt = 0;
+    STATE.pqc.equitiesUpdatedAt = 0;
+    const baseSnap = (await fetchRemoteStaticSnapshot()) || window.__EMBEDDED_VERIFIED_SNAPSHOT__;
+    if (baseSnap && typeof baseSnap === 'object') {
+      hydrateFromSnapshot(baseSnap, '云端实盘重置');
+    } else {
+      updateSyncTelemetryUi();
+    }
+    showToast('已重置为最新云端实盘快照并刷新实时接口...');
+    refreshAll(true, 'full');
+  };
+
+  // ==================== 5. LIVE DATA PIPELINES ====================
+  function mergeCandleSeries(existing, incoming, bucketSec) {
+    const map = {};
+    const step = bucketSec || 86400;
+    const minValidSec = getLastYearStartSec() - 10 * 86400;
+    (existing || []).forEach(function (pt) {
+      if (pt && !pt.isLiveTail && pt.t >= minValidSec && pt.p > 0) {
+        map[Math.floor(pt.t / step)] = { t: pt.t, p: Number(pt.p) };
+      }
+    });
+    (incoming || []).forEach(function (pt) {
+      if (pt && !pt.isLiveTail && pt.t >= minValidSec && pt.p > 0) {
+        map[Math.floor(pt.t / step)] = { t: pt.t, p: Number(pt.p) };
+      }
+    });
+    return Object.keys(map)
+      .map(function (k) { return map[k]; })
+      .sort(function (a, b) { return a.t - b.t; });
+  }
+
+  async function fetchHlCandles(hlCoin, interval, startSec, endSec) {
+    const data = await postHyperliquid({
+      type: 'candleSnapshot',
+      req: { coin: hlCoin, interval: interval, startTime: startSec * 1000, endTime: endSec * 1000 }
+    }, 9500);
+    if (!Array.isArray(data) || !data.length) return [];
+    return data.map(function (c) {
+      return { t: Math.floor(Number(c.t) / 1000), p: parseFloat(c.c) };
+    }).filter(function (x) { return x.t > 0 && x.p > 0; });
+  }
+
+  async function fetchLlamaCandlesChunked(llamaId, period, startSec, endSec) {
+    const stepSec = period === '4h' ? 14400 : 86400;
+    const totalSteps = Math.max(2, Math.ceil((endSec - startSec) / stepSec) + 1);
+    const maxChunk = 180;
+    const chunks = [];
+    let curStart = startSec;
+    let remaining = totalSteps;
+    while (remaining > 0 && curStart <= endSec) {
+      const span = Math.min(maxChunk, remaining + 1);
+      chunks.push({ start: curStart, span: span });
+      curStart += span * stepSec;
+      remaining -= span;
+    }
+    const resArr = await Promise.all(chunks.map(function (ch) {
+      return safeFetch('https://coins.llama.fi/chart/' + llamaId + '?start=' + ch.start + '&span=' + ch.span + '&period=' + period, null, 12000);
+    }));
+    const out = [];
+    resArr.forEach(function (r) {
+      const prices = (r && r.coins && r.coins[llamaId] && r.coins[llamaId].prices) || [];
+      prices.forEach(function (x) {
+        if (x && x.timestamp && x.price > 0) out.push({ t: x.timestamp, p: x.price });
+      });
+    });
+    return out;
+  }
+
+  async function fetchReliableSeries(asset, interval, startSec, endSec) {
+    const hlPts = await fetchHlCandles(asset.hlCoin, interval, startSec, endSec);
+    const stepTol = interval === '4h' ? 86400 : 7 * 86400;
+    if (hlPts && hlPts.length >= 2 && hlPts[0].t <= startSec + stepTol) {
+      STATE.curveEngine = 'Hyperliquid L1 + DeFiLlama 实时双源';
+      return hlPts;
+    }
+    if (hlPts && hlPts.length >= 2 && hlPts[0].t > startSec + stepTol) {
+      const backfill = await fetchLlamaCandlesChunked(asset.id, interval, startSec, hlPts[0].t);
+      const merged = mergeCandleSeries(backfill, hlPts, interval === '4h' ? 14400 : 86400);
+      if (merged.length >= 2) {
+        STATE.curveEngine = 'DeFiLlama + Hyperliquid 拼接双源';
+        return merged;
+      }
+    }
+    const llamaPts = await fetchLlamaCandlesChunked(asset.id, interval, startSec, endSec);
+    if (llamaPts && llamaPts.length >= 2) {
+      STATE.curveEngine = 'DeFiLlama Coins 分片日线';
+      return llamaPts;
+    }
+    return hlPts || [];
+  }
+
+  function appendLiveEndpointToSeries(nowSec) {
+    KEY_ASSETS.forEach(function (a) {
+      const livePx = STATE.prices[a.sym] && STATE.prices[a.sym].price;
+      if (!livePx || livePx <= 0) return;
+
+      const arr7 = STATE.charts7d[a.sym];
+      if (Array.isArray(arr7) && arr7.length >= 1) {
+        const closed7 = arr7.filter(function (pt) { return pt && !pt.isLiveTail; });
+        if (closed7.length >= 1) {
+          closed7.push({ t: nowSec, p: livePx, isLiveTail: true });
+          STATE.charts7d[a.sym] = closed7;
+        }
+      }
+      if (a.sym !== 'HYPE') {
+        const arr1 = STATE.charts1y[a.sym];
+        if (Array.isArray(arr1) && arr1.length >= 1) {
+          const closed1 = arr1.filter(function (pt) { return pt && !pt.isLiveTail; });
+          if (closed1.length >= 1) {
+            closed1.push({ t: nowSec, p: livePx, isLiveTail: true });
+            STATE.charts1y[a.sym] = closed1;
+          }
+        }
+      }
+    });
+  }
+
+  function updateLiveNowUi() {
+    const badge = document.getElementById('liveNowBadge');
+    if (badge) {
+      badge.innerHTML = '<span class="live-dot"></span>实时「今」 ' + STATE.hktShort;
+    }
+    const noteEl = document.getElementById('curveSourceNote');
+    if (noteEl) {
+      const startStr = new Date(getActiveCurveStartSec() * 1000).toISOString().slice(0, 10);
+      const deltaNote = STATE.lastDeltaDaysFetched === 0 ? '冷库 0 请求直出' : ('增量补齐 +' + STATE.lastDeltaDaysFetched + ' 天');
+      noteEl.textContent = '区间：' + startStr + ' → 今 (' + STATE.hktTime + ') · ' + STATE.curveEngine + '（' + deltaNote + ' + 实时现价持续推进）';
+    }
+  }
+
+  // Pipeline A: Hot Prices + Incremental Cold Curves
+  async function fetchCoinsAndIncrementalCurves(forceFullRebuild) {
+    const ids = KEY_ASSETS.map(function (a) { return a.id; }).join(',');
+    const targetStartSec = getLastYearStartSec();
+    const nowSec = Math.floor(Date.now() / 1000);
+    const todayUtcSec = Math.floor(nowSec / 86400) * 86400;
+    const yesterdayUtcSec = todayUtcSec - 86400;
+    const cur4hBucket = Math.floor(nowSec / 14400) * 14400;
+    const start7d = nowSec - 7 * 86400;
+
+    const snapshotClosed1y = {};
+    CURVE_ASSETS.forEach(function (a) {
+      const raw = (!forceFullRebuild && Array.isArray(STATE.charts1y[a.sym])) ? STATE.charts1y[a.sym] : [];
+      snapshotClosed1y[a.sym] = raw.filter(function (pt) {
+        return pt && !pt.isLiveTail && pt.t >= targetStartSec - 7 * 86400 && pt.t < todayUtcSec && pt.p > 0;
+      });
+    });
+
+    const snapshotClosed7d = {};
+    KEY_ASSETS.forEach(function (a) {
+      const raw7 = (!forceFullRebuild && Array.isArray(STATE.charts7d[a.sym])) ? STATE.charts7d[a.sym] : [];
+      snapshotClosed7d[a.sym] = raw7.filter(function (pt) {
+        return pt && !pt.isLiveTail && pt.t >= start7d - 14400 && pt.t < cur4hBucket && pt.p > 0;
+      });
+    });
+
+    // Hot spot prices & 24h %
+    const spotRes = await Promise.all([
+      safeFetch('https://coins.llama.fi/prices/current/' + ids, null, 8500),
+      safeFetch('https://coins.llama.fi/percentage/' + ids + '?period=24h', null, 8500)
+    ]);
+
+    let spotOk = false;
+    if (spotRes[0] && spotRes[0].coins) {
+      spotOk = true;
+      KEY_ASSETS.forEach(function (a) {
+        const c = spotRes[0].coins[a.id];
+        if (c && c.price > 0) {
+          STATE.prices[a.sym] = STATE.prices[a.sym] || {};
+          STATE.prices[a.sym].price = Number(c.price);
+        }
+      });
+    }
+    if (spotRes[1] && spotRes[1].coins) {
+      KEY_ASSETS.forEach(function (a) {
+        if (spotRes[1].coins[a.id] !== undefined) {
+          STATE.prices[a.sym] = STATE.prices[a.sym] || {};
+          STATE.prices[a.sym].chg24 = Number(spotRes[1].coins[a.id]);
+        }
+      });
+    }
+
+    appendLiveEndpointToSeries(nowSec);
+    updateLiveNowUi();
+    renderKpiCards();
+    renderCurveLegends();
+    drawMainChart();
+
+    let maxDeltaDays = 0;
+    let coldHitCount = 0;
+
+    // 7d sparklines (4h candles)
+    const tasks7d = KEY_ASSETS.map(async function (a) {
+      const closed7 = snapshotClosed7d[a.sym];
+      if (closed7.length >= 24 && closed7[closed7.length - 1].t >= cur4hBucket - 14400) {
+        STATE.charts7d[a.sym] = closed7;
+        return;
+      }
+      const from7 = closed7.length >= 10 ? Math.max(start7d, closed7[closed7.length - 1].t - 14400) : start7d;
+      const inc = await fetchReliableSeries(a, '4h', from7, nowSec);
+      if (inc.length) {
+        const cleanInc = inc.filter(function (pt) { return pt.t < cur4hBucket; });
+        STATE.charts7d[a.sym] = mergeCandleSeries(closed7, cleanInc.length ? cleanInc : inc, 14400)
+          .filter(function (pt) { return pt.t >= start7d; });
+      }
+    });
+
+    // Last year Jan 1 -> yesterday UTC daily candles
+    const tasks1y = CURVE_ASSETS.map(async function (a) {
+      let closed1 = snapshotClosed1y[a.sym];
+      const hasFullAnchor = closed1.length >= 200 && closed1[0].t <= targetStartSec + 7 * 86400;
+
+      if (!closed1.length) {
+        const pts = await fetchReliableSeries(a, '1d', targetStartSec, nowSec);
+        const closedPts = pts.filter(function (pt) { return pt.t < todayUtcSec; });
+        const usePts = closedPts.length >= 2 ? closedPts : pts;
+        if (usePts.length >= 2) {
+          STATE.charts1y[a.sym] = mergeCandleSeries([], usePts, 86400);
+          maxDeltaDays = Math.max(maxDeltaDays, STATE.charts1y[a.sym].length);
+          appendLiveEndpointToSeries(nowSec);
+          renderCurveLegends();
+          drawMainChart();
+        }
+        return;
+      }
+
+      if (!hasFullAnchor && closed1[0].t > targetStartSec + 7 * 86400) {
+        const earlier = await fetchReliableSeries(a, '1d', targetStartSec, closed1[0].t);
+        if (earlier.length) {
+          maxDeltaDays = Math.max(maxDeltaDays, Math.round((closed1[0].t - targetStartSec) / 86400));
+          closed1 = mergeCandleSeries(earlier, closed1, 86400);
+        }
+      } else {
+        coldHitCount++;
+      }
+
+      const lastClosedT = closed1[closed1.length - 1].t;
+      const missingDays = Math.max(0, Math.round((yesterdayUtcSec - lastClosedT) / 86400));
+      if (missingDays === 0) {
+        STATE.charts1y[a.sym] = mergeCandleSeries([], closed1, 86400);
+      } else {
+        const inc = await fetchReliableSeries(a, '1d', Math.max(targetStartSec, lastClosedT - 86400), nowSec);
+        const closedInc = inc.filter(function (pt) { return pt.t < todayUtcSec; });
+        STATE.charts1y[a.sym] = closedInc.length ? mergeCandleSeries(closed1, closedInc, 86400) : mergeCandleSeries([], closed1, 86400);
+        maxDeltaDays = Math.max(maxDeltaDays, missingDays);
+      }
+    });
+
+    await Promise.all(tasks7d.concat(tasks1y));
+    const endTs = (spotOk || maxDeltaDays > 0 || !STATE.coldUpdatedAt) ? nowSec : Math.floor(STATE.coldUpdatedAt / 1000);
+    appendLiveEndpointToSeries(endTs);
+    STATE.lastDeltaDaysFetched = maxDeltaDays;
+    if (spotOk || maxDeltaDays > 0) STATE.coldUpdatedAt = Date.now();
+    updateLiveNowUi();
+
+    const allReady = CURVE_ASSETS.every(function (a) { return (STATE.charts1y[a.sym] || []).length >= 10; });
+    if (spotOk) {
+      setPill('pillCoins', 'ok',
+        '行情与日线: ' + (coldHitCount === CURVE_ASSETS.length && maxDeltaDays === 0 ? '冷库0请求+实时「今」' : allReady ? '实时双源 OK' : '部分受限'));
+    } else if (allReady) {
+      setPill('pillCoins', 'ok', '行情与日线: 实盘快照 (定时同步)');
+    } else {
+      setPill('pillCoins', 'err', '行情与日线: 部分受限');
+    }
+    return spotOk;
+  }
+
+  // Pipeline B: Hot Hyperliquid L1 Perps + HIP-3 Deployers (trade.xyz vs others)
+  async function fetchHyperliquidAndHip3() {
+    const res = await Promise.all([
+      postHyperliquid({ type: 'metaAndAssetCtxs' }, 10000),
+      postHyperliquid({ type: 'perpDexs' }, 9000)
+    ]);
+
+    let hlOk = false;
+    const main = res[0];
+    if (Array.isArray(main) && main.length >= 2 && main[0] && Array.isArray(main[0].universe) && Array.isArray(main[1])) {
+      hlOk = true;
+      const uni = main[0].universe;
+      const ctxs = main[1];
+      let totalOi = 0;
+      let totalVol = 0;
+      const perpRows = [];
+
+      uni.forEach(function (u, idx) {
+        const c = ctxs[idx];
+        if (!u || !c) return;
+        const mark = parseFloat(c.markPx) || 0;
+        const prev = parseFloat(c.prevDayPx) || 0;
+        const oiUsd = (parseFloat(c.openInterest) || 0) * mark;
+        const vol24 = parseFloat(c.dayNtlVlm) || 0;
+        const annFund = (parseFloat(c.funding) || 0) * 24 * 365 * 100;
+        const chg24 = prev > 0 ? ((mark - prev) / prev) * 100 : null;
+
+        totalOi += oiUsd;
+        totalVol += vol24;
+
+        // Backfill live spot prices & funding for key assets if needed
+        const matchKey = KEY_ASSETS.find(function (k) { return k.hlCoin === u.name; });
+        if (matchKey) {
+          STATE.prices[matchKey.sym] = STATE.prices[matchKey.sym] || {};
+          if (mark > 0) STATE.prices[matchKey.sym].price = mark;
+          if (STATE.prices[matchKey.sym].chg24 === undefined && chg24 !== null) STATE.prices[matchKey.sym].chg24 = chg24;
+          STATE.macro.hlFunding[matchKey.sym] = annFund;
+        }
+        if (oiUsd > 0 || vol24 > 0) {
+          perpRows.push({ name: u.name + '-PERP', value: oiUsd, vol24h: vol24, chg1d: chg24, funding: annFund });
+        }
+      });
+
+      STATE.macro.hlOi = totalOi;
+      STATE.macro.hlVol24h = totalVol;
+      STATE.chains4.hyperliquid.perp24h = totalVol;
+      perpRows.sort(function (a, b) { return b.value - a.value; });
+      STATE.topHlPerps = perpRows.slice(0, 14);
+    }
+
+    // HIP-3 Perp Deployers (trade.xyz vs other deployers)
+    const dexListRaw = res[1];
+    if (Array.isArray(dexListRaw)) {
+      const validDexes = dexListRaw.filter(function (d) { return d && d.name; }).slice(0, 10);
+      const dexResults = await Promise.all(validDexes.map(async function (d) {
+        const r = await postHyperliquid({ type: 'metaAndAssetCtxs', dex: d.name }, 9000);
+        if (!Array.isArray(r) || r.length < 2 || !r[0] || !Array.isArray(r[0].universe)) return null;
+        let vol24h = 0, oi = 0, count = 0;
+        const markets = [];
+        r[0].universe.forEach(function (u, i) {
+          const c = r[1][i];
+          if (!u || !c) return;
+          const mark = parseFloat(c.markPx) || 0;
+          const prev = parseFloat(c.prevDayPx) || 0;
+          const v = parseFloat(c.dayNtlVlm) || 0;
+          const o = (parseFloat(c.openInterest) || 0) * mark;
+          vol24h += v;
+          oi += o;
+          count++;
+          markets.push({
+            coin: String(u.name || '').replace(/^[^:]+:/, ''),
+            markPx: mark,
+            chg24: prev > 0 ? ((mark - prev) / prev) * 100 : null,
+            vol24h: v,
+            oi: o
+          });
+        });
+        markets.sort(function (a, b) { return b.vol24h - a.vol24h; });
+        return { name: d.name, fullName: d.fullName || d.name, vol24h: vol24h, oi: oi, count: count, markets: markets };
+      }));
+
+      const cleanDexes = dexResults.filter(function (x) { return x && (x.vol24h > 0 || x.oi > 0); });
+      cleanDexes.sort(function (a, b) { return b.vol24h - a.vol24h; });
+      STATE.hip3.dexList = cleanDexes;
+      STATE.hip3.totalVol24h = cleanDexes.reduce(function (s, x) { return s + x.vol24h; }, 0);
+      STATE.hip3.totalOi = cleanDexes.reduce(function (s, x) { return s + x.oi; }, 0);
+      const xyz = cleanDexes.find(function (d) { return d.name.toLowerCase().indexOf('xyz') >= 0; }) || cleanDexes[0];
+      STATE.hip3.xyzTopMarkets = xyz ? xyz.markets.slice(0, 6) : [];
+    }
+
+    if (hlOk) {
+      setPill('pillHL', 'ok', 'Hyperliquid / HIP-3: OI ' + fmtUsd(STATE.macro.hlOi) + ' · HIP-3 ' + STATE.hip3.dexList.length + ' 席');
+    } else if (STATE.macro.hlOi > 0) {
+      setPill('pillHL', 'ok', 'Hyperliquid / HIP-3: 实盘快照 (OI ' + fmtUsd(STATE.macro.hlOi) + ')');
+    } else {
+      setPill('pillHL', 'err', 'Hyperliquid / HIP-3: 连接超时');
+    }
+    return hlOk;
+  }
+
+  // Exact chain name matching to avoid "Arc" colliding with "Archway" / "Arbitrum"
+  function matchChainKey(rawName, target) {
+    const n = String(rawName || '').trim().toLowerCase();
+    if (target === 'robinhood') return n === 'robinhood' || n === 'robinhood chain' || n === 'robinhood-chain';
+    if (target === 'arc') return n === 'arc' || n === 'arc network' || n === 'arc-network' || n === 'circle arc';
+    if (target === 'tempo') return n === 'tempo' || n === 'tempo network' || n === 'tempo-network';
+    if (target === 'hyperliquid') return n === 'hyperliquid' || n === 'hyperliquid l1' || n === 'hyperevm' || n === 'hyperliquid-l1';
+    return false;
+  }
+
+  function extractChainStables(peggedAssets, target) {
+    let total = 0;
+    const rows = [];
+    (peggedAssets || []).forEach(function (st) {
+      const cb = st && st.chainCirculating;
+      if (!cb || typeof cb !== 'object') return;
+      let val = 0;
+      Object.keys(cb).forEach(function (chName) {
+        if (matchChainKey(chName, target)) {
+          const cur = cb[chName] && cb[chName].current;
+          if (cur && cur.peggedUSD) val += Number(cur.peggedUSD) || 0;
+          else if (cur && cur.peggedEUR) val += (Number(cur.peggedEUR) || 0) * 1.08;
+        }
+      });
+      if (val > 1000) {
+        total += val;
+        rows.push({ symbol: st.symbol || st.name, value: val });
+      }
+    });
+    rows.sort(function (a, b) { return b.value - a.value; });
+    if (rows.length > 5) {
+      const top4 = rows.slice(0, 4);
+      const otherVal = rows.slice(4).reduce(function (s, r) { return s + r.value; }, 0);
+      top4.push({ symbol: '其他稳定币', value: otherVal });
+      return { total: total, pie: top4 };
+    }
+    return { total: total, pie: rows };
+  }
+
+  // Pipeline C: Warm DeFiLlama Suite (15m SWR cached)
+  async function fetchDeFiLlamaWarm(forceWarm) {
+    const warmFresh = !forceWarm && STATE.warmUpdatedAt > 0 && (Date.now() - STATE.warmUpdatedAt < WARM_TTL_MS) && STATE.sectors.length > 0;
+    if (warmFresh) {
+      setPill('pillLlama', 'ok', 'DeFiLlama 全景: 15m 缓存直出');
+      return false;
+    }
+
+    setPill('pillLlama', 'warn', 'DeFiLlama 全景: 后台拉取中...');
+
+    const [chainsRes, stablesRes, protosRes, rhDex, arcDex, tempoDex, hlDex, rhFees, rhRev, hlFees, hlRev] = await Promise.all([
+      safeFetch('https://api.llama.fi/v2/chains', null, 12000),
+      safeFetch('https://stablecoins.llama.fi/stablecoins?includePrices=true', null, 12000),
+      safeFetch('https://api.llama.fi/protocols', null, 25000),
+      safeFetch('https://api.llama.fi/overview/dexs/robinhood-chain?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true', null, 10000),
+      safeFetch('https://api.llama.fi/overview/dexs/arc?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true', null, 10000),
+      safeFetch('https://api.llama.fi/overview/dexs/tempo?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true', null, 10000),
+      safeFetch('https://api.llama.fi/overview/dexs/hyperliquid?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true', null, 10000),
+      safeFetch('https://api.llama.fi/summary/fees/robinhood-chain?dataType=dailyFees', null, 10000),
+      safeFetch('https://api.llama.fi/summary/fees/robinhood-chain?dataType=dailyRevenue', null, 10000),
+      safeFetch('https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyFees', null, 10000),
+      safeFetch('https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyHoldersRevenue', null, 10000)
+    ]);
+
+    let llamaOk = false;
+
+    // 1. Chains TVL
+    if (Array.isArray(chainsRes)) {
+      llamaOk = true;
+      const sortedChains = chainsRes.filter(function (c) { return c && c.tvl > 0; }).sort(function (a, b) { return b.tvl - a.tvl; });
+      const totalChainTvl = sortedChains.reduce(function (s, c) { return s + (Number(c.tvl) || 0); }, 0);
+      STATE.macro.totalTvl = totalChainTvl;
+      STATE.topChains = sortedChains.slice(0, 15).map(function (c) {
+        return {
+          name: c.name,
+          value: Number(c.tvl) || 0,
+          share: totalChainTvl > 0 ? (Number(c.tvl) / totalChainTvl) * 100 : 0,
+          chg1d: null,
+          chg7d: null,
+          meta: c.tokenSymbol || '—'
+        };
+      });
+
+      // Extract 4 monitored chains TVL strictly
+      let rhTvl = 0, arcTvl = 0, tempoTvl = 0, hlTvl = 0;
+      sortedChains.forEach(function (c) {
+        if (matchChainKey(c.name, 'robinhood')) rhTvl += Number(c.tvl) || 0;
+        if (matchChainKey(c.name, 'arc')) arcTvl += Number(c.tvl) || 0;
+        if (matchChainKey(c.name, 'tempo')) tempoTvl += Number(c.tvl) || 0;
+        if (matchChainKey(c.name, 'hyperliquid')) hlTvl += Number(c.tvl) || 0;
+      });
+      if (rhTvl > 0) STATE.chains4.robinhood.tvl = rhTvl;
+      if (arcTvl > 0) STATE.chains4.arc.tvl = arcTvl;
+      if (tempoTvl > 0) STATE.chains4.tempo.tvl = tempoTvl;
+      if (hlTvl > 0) STATE.chains4.hyperliquid.tvl = hlTvl;
+    }
+
+    // 2. Stablecoins Total, 7d Flow & 4-Chain Breakdown
+    if (stablesRes && Array.isArray(stablesRes.peggedAssets)) {
+      llamaOk = true;
+      let curSum = 0, prevDaySum = 0, prevWeekSum = 0;
+      const stRows = [];
+      stablesRes.peggedAssets.forEach(function (st) {
+        const cur = (st.circulating && st.circulating.peggedUSD) || 0;
+        const p1 = (st.circulatingPrevDay && st.circulatingPrevDay.peggedUSD) || cur;
+        const p7 = (st.circulatingPrevWeek && st.circulatingPrevWeek.peggedUSD) || cur;
+        if (cur > 0) {
+          curSum += cur;
+          prevDaySum += p1;
+          prevWeekSum += p7;
+          stRows.push({
+            name: st.symbol + ' (' + st.name + ')',
+            symbol: st.symbol,
+            value: cur,
+            chg1d: p1 > 0 ? ((cur - p1) / p1) * 100 : 0,
+            chg7d: p7 > 0 ? ((cur - p7) / p7) * 100 : 0,
+            delta7d: cur - p7
+          });
+        }
+      });
+      stRows.sort(function (a, b) { return b.value - a.value; });
+      STATE.macro.stableTotal = curSum;
+      STATE.macro.stableChg1d = curSum - prevDaySum;
+      STATE.macro.stableChg7d = curSum - prevWeekSum;
+      STATE.macro.stableChg7dPct = prevWeekSum > 0 ? ((curSum - prevWeekSum) / prevWeekSum) * 100 : null;
+      STATE.topStables = stRows.slice(0, 10).map(function (r) {
+        r.share = curSum > 0 ? (r.value / curSum) * 100 : 0;
+        return r;
+      });
+
+      ['robinhood', 'arc', 'tempo', 'hyperliquid'].forEach(function (ck) {
+        const ex = extractChainStables(stablesRes.peggedAssets, ck);
+        if (ex.total > 0) {
+          STATE.chains4[ck].stableTotal = ex.total;
+          STATE.chains4[ck].stablePie = ex.pie;
+        }
+      });
+    }
+
+    // 3. Protocols -> Clean Sector Aggregation & Top Protocols on Robinhood / Arc / Tempo
+    if (Array.isArray(protosRes)) {
+      llamaOk = true;
+      const buckets = {};
+      const l2Set = { arbitrum: 1, base: 1, optimism: 1, 'op mainnet': 1, polygon: 1, zksync: 1, linea: 1, scroll: 1, mantle: 1, starknet: 1, blast: 1, 'robinhood chain': 1 };
+      const chainProtos = { robinhood: [], arc: [], tempo: [] };
+      let weighted1dNum = 0, weighted1dDen = 0;
+
+      const mapCategory = function (cat) {
+        const c = String(cat || '').toLowerCase();
+        if (c === 'cex') return null; // exclude centralized exchanges from on-chain DeFi TVL
+        if (c.indexOf('lending') >= 0 || c === 'cdp') return '借贷与 CDP (Lending)';
+        if (c.indexOf('liquid staking') >= 0 || c.indexOf('restaking') >= 0) return '质押与再质押 (LST/LRT)';
+        if (c.indexOf('dex') >= 0 || c === 'liquidity manager') return '现货 DEX / AMM';
+        if (c.indexOf('derivatives') >= 0 || c.indexOf('perp') >= 0 || c.indexOf('options') >= 0) return '链上衍生品 (Perp/Options)';
+        if (c.indexOf('rwa') >= 0 || c.indexOf('real world') >= 0) return 'RWA 代币化资产';
+        if (c.indexOf('bridge') >= 0 || c.indexOf('cross chain') >= 0) return '跨链桥与互操作 (Bridge)';
+        if (c.indexOf('yield') >= 0 || c.indexOf('basis') >= 0) return '收益与基差策略 (Yield)';
+        if (c.indexOf('ai') >= 0 || c.indexOf('oracle') >= 0 || c.indexOf('compute') >= 0) return 'DeAI / 预言机与基建';
+        if (c.indexOf('privacy') >= 0 || c.indexOf('mixer') >= 0) return '隐私协议 (Privacy)';
+        return '其他链上协议';
+      };
+
+      protosRes.forEach(function (p) {
+        if (!p || !p.tvl || p.tvl <= 0) return;
+        const secName = mapCategory(p.category);
+        if (!secName) return;
+
+        if (!buckets[secName]) {
+          buckets[secName] = { name: secName, value: 0, w1dNum: 0, w1dDen: 0, w7dNum: 0, w7dDen: 0, count: 0, tops: [] };
+        }
+        const b = buckets[secName];
+        const tvl = Number(p.tvl) || 0;
+        b.value += tvl;
+        b.count += 1;
+        if (Number.isFinite(p.change_1d) && Math.abs(p.change_1d) < 300) {
+          b.w1dNum += p.change_1d * tvl;
+          b.w1dDen += tvl;
+          weighted1dNum += p.change_1d * tvl;
+          weighted1dDen += tvl;
+        }
+        if (Number.isFinite(p.change_7d) && Math.abs(p.change_7d) < 400) {
+          b.w7dNum += p.change_7d * tvl;
+          b.w7dDen += tvl;
+        }
+        if (b.tops.length < 3) b.tops.push(p.name);
+
+        // Extract per-chain top protocols for Robinhood / Arc / Tempo
+        if (p.chainTvls && typeof p.chainTvls === 'object') {
+          Object.keys(p.chainTvls).forEach(function (chK) {
+            if (chK.indexOf('-') >= 0) return; // skip borrowed/staking sub-keys
+            const v = Number(p.chainTvls[chK]) || 0;
+            if (v < 10000) return;
+            if (matchChainKey(chK, 'robinhood')) chainProtos.robinhood.push({ name: p.name, tvl: v, cat: p.category });
+            if (matchChainKey(chK, 'arc')) chainProtos.arc.push({ name: p.name, tvl: v, cat: p.category });
+            if (matchChainKey(chK, 'tempo')) chainProtos.tempo.push({ name: p.name, tvl: v, cat: p.category });
+          });
+        }
+      });
+
+      if (weighted1dDen > 0) STATE.macro.tvlChg1d = weighted1dNum / weighted1dDen;
+
+      ['robinhood', 'arc', 'tempo'].forEach(function (k) {
+        chainProtos[k].sort(function (a, b) { return b.tvl - a.tvl; });
+        STATE.chains4[k].topProtos = chainProtos[k].slice(0, 5);
+      });
+
+      const list = Object.keys(buckets).map(function (k) {
+        const b = buckets[k];
+        return {
+          name: b.name,
+          value: b.value,
+          chg1d: b.w1dDen > 0 ? b.w1dNum / b.w1dDen : null,
+          chg7d: b.w7dDen > 0 ? b.w7dNum / b.w7dDen : null,
+          meta: b.tops.slice(0, 3).join(' · ') + ' (' + b.count + '个)'
+        };
+      }).sort(function (a, b) { return b.value - a.value; });
+
+      const secTotal = list.reduce(function (s, x) { return s + x.value; }, 0);
+      list.forEach(function (x) { x.share = secTotal > 0 ? (x.value / secTotal) * 100 : 0; });
+      STATE.sectors = list;
+    }
+
+    // 4. Per-chain DEX & Infra Fees
+    if (rhDex && !rhDex.__error) { STATE.chains4.robinhood.dex24h = rhDex.total24h; STATE.chains4.robinhood.dex7d = rhDex.total7d; }
+    if (arcDex && !arcDex.__error) { STATE.chains4.arc.dex24h = arcDex.total24h; STATE.chains4.arc.dex7d = arcDex.total7d; }
+    if (tempoDex && !tempoDex.__error) { STATE.chains4.tempo.dex24h = tempoDex.total24h; STATE.chains4.tempo.dex7d = tempoDex.total7d; }
+    if (hlDex && !hlDex.__error) { STATE.chains4.hyperliquid.dex24h = hlDex.total24h; }
+    if (rhFees && !rhFees.__error) { STATE.chains4.robinhood.fees24h = rhFees.total24h; STATE.chains4.robinhood.fees7d = rhFees.total7d; }
+    if (rhRev && !rhRev.__error) { STATE.chains4.robinhood.rev24h = rhRev.total24h; STATE.chains4.robinhood.rev7d = rhRev.total7d; }
+    if (hlFees && !hlFees.__error) { STATE.chains4.hyperliquid.fees24h = hlFees.total24h; STATE.chains4.hyperliquid.fees7d = hlFees.total7d; }
+    if (hlRev && !hlRev.__error) { STATE.chains4.hyperliquid.rev24h = hlRev.total24h; STATE.chains4.hyperliquid.rev7d = hlRev.total7d; }
+
+    if (llamaOk) STATE.warmUpdatedAt = Date.now();
+    if (llamaOk) {
+      setPill('pillLlama', 'ok', 'DeFiLlama 全景: TVL ' + fmtUsd(STATE.macro.totalTvl) + ' OK');
+    } else if (STATE.sectors.length > 0) {
+      setPill('pillLlama', 'ok', 'DeFiLlama 全景: 实盘快照 (TVL ' + fmtUsd(STATE.macro.totalTvl) + ')');
+    } else {
+      setPill('pillLlama', 'err', 'DeFiLlama 全景: 部分超时');
+    }
+    return llamaOk;
+  }
+
+  // Pipeline D: Optional CoinGecko (graceful 429 handling)
+  async function fetchCoinGeckoOptional() {
+    const [glob, cats] = await Promise.all([
+      safeFetch('https://api.coingecko.com/api/v3/global', null, 7500),
+      safeFetch('https://api.coingecko.com/api/v3/coins/categories?order=market_cap_desc', null, 8000)
+    ]);
+    let ok = false;
+    if (glob && glob.data && glob.data.total_market_cap) {
+      ok = true;
+      STATE.macro.cgMcap = glob.data.total_market_cap.usd;
+      STATE.macro.cgChg24h = glob.data.market_cap_change_percentage_24h_usd;
+      STATE.macro.cgBtcDom = glob.data.market_cap_percentage && glob.data.market_cap_percentage.btc;
+    }
+    if (Array.isArray(cats) && cats.length) {
+      ok = true;
+      STATE.cgError = '';
+      const qCat = cats.find(function (c) { return c && c.id === 'quantum-resistant'; });
+      if (qCat) {
+        STATE.pqc.category = {
+          id: qCat.id,
+          name: qCat.name,
+          market_cap: Number(qCat.market_cap) || 0,
+          market_cap_change_24h: Number.isFinite(qCat.market_cap_change_24h) ? qCat.market_cap_change_24h : null,
+          volume_24h: Number(qCat.volume_24h) || 0
+        };
+      }
+      const valid = cats.filter(function (c) { return c && c.market_cap > 0; }).slice(0, 14);
+      const baseCap = STATE.macro.cgMcap || valid[0].market_cap;
+      STATE.cgCategories = valid.map(function (c) {
+        return {
+          name: c.name,
+          value: Number(c.market_cap) || 0,
+          share: baseCap > 0 ? (Number(c.market_cap) / baseCap) * 100 : 0,
+          chg1d: Number.isFinite(c.market_cap_change_24h) ? c.market_cap_change_24h : null,
+          chg7d: null,
+          meta: '24h 成交 ' + fmtUsd(c.volume_24h)
+        };
+      });
+    } else if (cats && cats.__error) {
+      STATE.cgError = cats.__error;
+    }
+    if (ok) {
+      setPill('pillCG', 'ok', 'CoinGecko: 总市值 ' + fmtUsd(STATE.macro.cgMcap));
+    } else if (STATE.macro.cgMcap) {
+      setPill('pillCG', 'ok', 'CoinGecko: 实盘快照 (' + fmtUsd(STATE.macro.cgMcap) + ')');
+    } else {
+      setPill('pillCG', 'warn', 'CoinGecko: ' + (STATE.cgError ? STATE.cgError + ' (已自动隔离)' : '限流已隔离'));
+    }
+    return ok;
+  }
+
+  // Pipeline E: PQC Sector Constituents (CoinGecko) + Listed PQC/Quantum Equities (CI Snapshot)
+  async function fetchPqcSuite(forceWarm) {
+    const pqcFresh = !forceWarm &&
+      STATE.pqc.tokens.length > 0 &&
+      STATE.pqc.equities.length > 0 &&
+      STATE.pqc.tokensUpdatedAt > 0 &&
+      (Date.now() - STATE.pqc.tokensUpdatedAt < WARM_TTL_MS);
+    if (pqcFresh) {
+      const cachedMcap = STATE.pqc.tokens.reduce(function (s, t) { return s + (Number(t.mcap) || 0); }, 0);
+      setPill('pillPQC', 'ok', 'PQC 抗量子赛道: 代币 ' + STATE.pqc.tokens.length + ' 只 (' + fmtUsd((STATE.pqc.category && STATE.pqc.category.market_cap) || cachedMcap) + ') · 美股 ' + STATE.pqc.equities.length + ' 家 (定时快照)');
+      return false;
+    }
+
+    setPill('pillPQC', 'warn', 'PQC 抗量子赛道: 后台拉取中...');
+
+    const tokUrl = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=quantum-resistant&order=market_cap_desc&per_page=30&page=1&sparkline=false&price_change_percentage=24h,7d,30d';
+    const eqPromise = Promise.resolve(null);
+
+    const [tokRes, eqRes] = await Promise.all([
+      safeFetch(tokUrl, null, 12000),
+      eqPromise
+    ]);
+
+    let tokOk = false;
+    if (Array.isArray(tokRes) && tokRes.length) {
+      tokOk = true;
+      STATE.pqc.tokenError = '';
+      STATE.pqc.tokens = tokRes.map(function (c) {
+        const meta = PQC_TOKEN_META[c.id] || { tier: 'native', tierLabel: 'PQC 细分标的', mech: 'CoinGecko Quantum-Resistant 收录项目' };
+        return {
+          id: c.id,
+          symbol: String(c.symbol || '').toUpperCase(),
+          name: c.name || c.id,
+          rank: c.market_cap_rank || null,
+          price: Number(c.current_price) || 0,
+          mcap: Number(c.market_cap) || 0,
+          fdv: Number(c.fully_diluted_valuation) || null,
+          vol24h: Number(c.total_volume) || 0,
+          chg24h: Number.isFinite(c.price_change_percentage_24h_in_currency) ? c.price_change_percentage_24h_in_currency : (Number.isFinite(c.price_change_percentage_24h) ? c.price_change_percentage_24h : null),
+          chg7d: Number.isFinite(c.price_change_percentage_7d_in_currency) ? c.price_change_percentage_7d_in_currency : null,
+          chg30d: Number.isFinite(c.price_change_percentage_30d_in_currency) ? c.price_change_percentage_30d_in_currency : null,
+          athDropPct: Number.isFinite(c.ath_change_percentage) ? c.ath_change_percentage : null,
+          tier: meta.tier,
+          tierLabel: meta.tierLabel,
+          mech: meta.mech
+        };
+      });
+      STATE.pqc.tokensUpdatedAt = Date.now();
+    } else if (tokRes && tokRes.__error) {
+      STATE.pqc.tokenError = tokRes.__error;
+    }
+
+    let eqOk = false;
+    if (eqRes && Array.isArray(eqRes.items) && eqRes.items.length) {
+      eqOk = true;
+      STATE.pqc.equityError = '';
+      STATE.pqc.equities = eqRes.items;
+      STATE.pqc.equitiesUpdatedAt = Date.now();
+    } else if (eqRes && eqRes.__error) {
+      STATE.pqc.equityError = eqRes.__error;
+    }
+
+    const hasBoth = STATE.pqc.tokens.length > 0 && STATE.pqc.equities.length > 0;
+    const hasAny = STATE.pqc.tokens.length > 0 || STATE.pqc.equities.length > 0;
+    const totMcap = STATE.pqc.tokens.reduce(function (s, t) { return s + (Number(t.mcap) || 0); }, 0);
+    const totStr = fmtUsd((STATE.pqc.category && STATE.pqc.category.market_cap) || totMcap);
+    if (tokOk && eqOk) {
+      setPill('pillPQC', 'ok', 'PQC 抗量子赛道: 代币 ' + STATE.pqc.tokens.length + ' 只 (' + totStr + ') · 美股 ' + STATE.pqc.equities.length + ' 家');
+    } else if (tokOk && hasBoth) {
+      setPill('pillPQC', 'ok', 'PQC 抗量子赛道: 代币 ' + STATE.pqc.tokens.length + ' 只 (' + totStr + ') · 美股 ' + STATE.pqc.equities.length + ' 家 (实时+定时同步)');
+    } else if (hasBoth) {
+      setPill('pillPQC', 'ok', 'PQC 抗量子赛道: 代币 ' + STATE.pqc.tokens.length + ' 只 (' + totStr + ') · 美股 ' + STATE.pqc.equities.length + ' 家 (定时快照)');
+    } else if (hasAny) {
+      setPill('pillPQC', 'warn', 'PQC 抗量子赛道: 实盘快照 (代币 ' + STATE.pqc.tokens.length + ' · 美股 ' + STATE.pqc.equities.length + ')');
+    } else {
+      setPill('pillPQC', 'warn', 'PQC 抗量子赛道: 限流/离线已隔离');
+    }
+    return tokOk || eqOk;
+  }
+
+  // ==================== 6. RENDERERS ====================
+  function buildSparklineSvg(points, color) {
+    if (!Array.isArray(points) || points.length < 2) {
+      return '<svg class="spark-svg" viewBox="0 0 120 36"><line x1="0" y1="18" x2="120" y2="18" stroke="#E2E8F0" stroke-dasharray="3 3"/></svg>';
+    }
+    const vals = points.map(function (p) { return p.p; });
+    const min = Math.min.apply(null, vals);
+    const max = Math.max.apply(null, vals);
+    const span = (max - min) || (min * 0.01) || 1;
+    const W = 120, H = 36, padY = 4;
+    const coords = points.map(function (pt, idx) {
+      const x = (idx / (points.length - 1)) * (W - 6) + 2;
+      const y = padY + (1 - (pt.p - min) / span) * (H - padY * 2);
+      return [x, y];
+    });
+    const poly = coords.map(function (c) { return c[0].toFixed(1) + ',' + c[1].toFixed(1); }).join(' ');
+    const last = coords[coords.length - 1];
+    const area = '2,' + (H - 1) + ' ' + poly + ' ' + last[0].toFixed(1) + ',' + (H - 1);
+    return (
+      '<svg class="spark-svg" viewBox="0 0 120 36" preserveAspectRatio="none">' +
+        '<polygon points="' + area + '" fill="' + color + '" fill-opacity="0.10" />' +
+        '<polyline points="' + poly + '" fill="none" stroke="' + color + '" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" />' +
+        '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.8" fill="' + color + '" />' +
+      '</svg>'
+    );
+  }
+
+  function renderKpiCards() {
+    const grid = document.getElementById('kpiGrid');
+    if (!grid) return;
+    grid.innerHTML = KEY_ASSETS.map(function (a) {
+      const p = STATE.prices[a.sym] || {};
+      const c7 = STATE.charts7d[a.sym] || [];
+      let chg7 = null, lo7 = null, hi7 = null;
+      if (c7.length >= 2) {
+        const vals = c7.map(function (x) { return x.p; });
+        lo7 = Math.min.apply(null, vals);
+        hi7 = Math.max.apply(null, vals);
+        if (c7[0].p > 0) chg7 = ((c7[c7.length - 1].p / c7[0].p) - 1) * 100;
+      }
+      const chg24Cls = !Number.isFinite(p.chg24) ? 'flat' : (p.chg24 >= 0 ? 'up' : 'down');
+      const chg7Cls = !Number.isFinite(chg7) ? 'muted' : (chg7 >= 0 ? 'up' : 'down');
+      return (
+        '<div class="kpi-card">' +
+          '<div class="kpi-top">' +
+            '<div class="kpi-sym-wrap">' +
+              '<span class="kpi-bar-accent" style="background:' + a.color + ';"></span>' +
+              '<span class="kpi-sym">' + a.sym + '</span>' +
+              '<span class="kpi-name">' + a.name + '</span>' +
+            '</div>' +
+            '<span class="chg-badge ' + chg24Cls + '">' + fmtPct(p.chg24) + '</span>' +
+          '</div>' +
+          '<div class="kpi-price num">' + fmtPx(p.price) + '</div>' +
+          '<div class="spark-wrap">' + buildSparklineSvg(c7, a.color) + '</div>' +
+          '<div class="kpi-foot">' +
+            '<span>7日 <strong class="num ' + chg7Cls + '">' + fmtPct(chg7) + '</strong></span>' +
+            '<span class="num">' + (lo7 ? fmtPx(lo7) + '–' + fmtPx(hi7) : '拉取中') + '</span>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function renderCurveLegends() {
+    const box = document.getElementById('curveLegends');
+    if (!box) return;
+    box.innerHTML = CURVE_ASSETS.map(function (a) {
+      const pts = getWindowSeries(a.sym);
+      const livePx = (STATE.prices[a.sym] && STATE.prices[a.sym].price) || (pts.length ? pts[pts.length - 1].p : null);
+      const ret = (pts.length >= 2 && pts[0].p > 0 && livePx > 0) ? (((livePx / pts[0].p) - 1) * 100) : null;
+      const on = STATE.visibleCurves[a.sym];
+      return (
+        '<button class="leg-pill ' + (on ? '' : 'off') + '" onclick="toggleCurve(\'' + a.sym + '\')">' +
+          '<span class="swatch" style="background:' + a.color + ';"></span>' +
+          '<strong>' + a.sym + '</strong>' +
+          '<span class="num" style="font-weight:700;color:var(--navy);">' + fmtPx(livePx) + '</span>' +
+          '<span class="num" style="font-size:10.5px;font-weight:700;color:' + ((ret || 0) >= 0 ? 'var(--up)' : 'var(--down)') + ';">(' + fmtPct(ret) + ')</span>' +
+        '</button>'
+      );
+    }).join('');
+  }
+
+  function renderEventsGrid() {
+    const grid = document.getElementById('eventsGrid');
+    if (!grid) return;
+    const evList = getVisibleCurveEvents();
+    grid.innerHTML = evList.map(function (ev) {
+      const origIdx = CURVE_EVENTS.indexOf(ev);
+      const active = STATE.activeEventIdx === origIdx ? ' active' : '';
+      return (
+        '<div class="ev-item' + active + '" data-ev-idx="' + origIdx + '" onmouseenter="highlightEvent(' + origIdx + ', false)" onmouseleave="highlightEvent(-1, false)" onclick="highlightEvent(' + origIdx + ', true)">' +
+          '<span class="ev-num">' + ev.id + '</span>' +
+          '<span class="ev-date">' + ev.date + '</span>' +
+          '<span>' + escHtml(ev.text) + '</span>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function computeEventBadgePositions(evList, minT, maxT, xOf) {
+    const placed = [];
+    evList.forEach(function (ev) {
+      const origIdx = CURVE_EVENTS.indexOf(ev);
+      const evSec = Math.floor(new Date(ev.date + 'T00:00:00Z').getTime() / 1000);
+      if (evSec < minT || evSec > maxT) return;
+      const ex = xOf(evSec);
+      let labelX = ex;
+      if (placed.length) {
+        const prev = placed[placed.length - 1];
+        if (Math.abs(ex - prev.labelX) < 16) labelX = prev.labelX + 16;
+      }
+      placed.push({ ev: ev, origIdx: origIdx, ex: ex, labelX: labelX });
+    });
+    return placed;
+  }
+
+  function drawMainChart(hoverX) {
+    const canvas = document.getElementById('mainChart');
+    if (!canvas) return;
+    const box = document.getElementById('canvasBox');
+    const boxW = box ? (box.clientWidth - 24) : 0;
+    const rectW = canvas.getBoundingClientRect().width;
+    const dpr = window.devicePixelRatio || 1;
+    const W = Math.max(320, Math.round(rectW > 50 ? rectW : (boxW > 50 ? boxW : 960)));
+
+    const activeAssets = CURVE_ASSETS.filter(function (a) { return STATE.visibleCurves[a.sym]; });
+    const isLanes = STATE.priceChartMode === 'lanes' && activeAssets.length > 1;
+    const H = isLanes ? Math.max(330, activeAssets.length * 88 + 56) : 356;
+
+    if (canvas.style.height !== H + 'px') canvas.style.height = H + 'px';
+    if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+    }
+
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, W, H);
+
+    if (!activeAssets.length) {
+      ctx.fillStyle = '#64748B';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('请点击上方图例至少开启一条核心资产价格曲线', W / 2, H / 2);
+      canvas.__paintedSeries = 0;
+      return;
+    }
+
+    const seriesMap = {};
+    const allPts = [];
+    activeAssets.forEach(function (a) {
+      const arr = getWindowSeries(a.sym);
+      seriesMap[a.sym] = arr;
+      arr.forEach(function (p) { allPts.push(p); });
+    });
+
+    if (!allPts.length) {
+      ctx.fillStyle = '#64748B';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('正在并发拉取去年至今美元历史价格与实时「今」成交价...', W / 2, H / 2);
+      canvas.__paintedSeries = 0;
+      return;
+    }
+
+    const padL = 68, padR = 96, padT = 28, padB = 28;
+    const plotW = Math.max(120, W - padL - padR);
+    const plotH = Math.max(120, H - padT - padB);
+
+    const minT = Math.min.apply(null, allPts.map(function (p) { return p.t; }));
+    const maxT = Math.max.apply(null, allPts.map(function (p) { return p.t; }));
+    const spanT = Math.max(86400, maxT - minT);
+    const xOf = function (t) { return padL + ((t - minT) / spanT) * plotW; };
+
+    const evList = getVisibleCurveEvents();
+    const placedEvents = computeEventBadgePositions(evList, minT, maxT, xOf);
+
+    // Event vertical dashed lines + top markers ①-⑧
+    placedEvents.forEach(function (item) {
+      const isAct = STATE.activeEventIdx === item.origIdx;
+      ctx.save();
+      ctx.strokeStyle = isAct ? '#1E3A8A' : 'rgba(148,163,184,0.45)';
+      ctx.setLineDash([3, 3]);
+      ctx.lineWidth = isAct ? 1.7 : 1;
+      ctx.beginPath();
+      ctx.moveTo(item.ex, padT);
+      ctx.lineTo(item.ex, padT + plotH);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = isAct ? '#1E3A8A' : '#0F2537';
+      ctx.font = (isAct ? 'bold ' : '') + '11.5px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(item.ev.id, Math.min(padL + plotW, item.labelX), padT - 9);
+    });
+
+    let paintedCount = 0;
+
+    if (isLanes) {
+      // MODE A: Stacked independent USD price lanes (zero squashing!)
+      const laneGap = 8;
+      const laneH = (plotH - laneGap * (activeAssets.length - 1)) / activeAssets.length;
+
+      activeAssets.forEach(function (a, laneIdx) {
+        const arr = seriesMap[a.sym] || [];
+        if (arr.length < 2) return;
+        paintedCount++;
+
+        const topY = padT + laneIdx * (laneH + laneGap);
+        const botY = topY + laneH;
+        const innerTop = topY + 18;
+        const innerBot = botY - 6;
+        const innerH = Math.max(24, innerBot - innerTop);
+
+        const prices = arr.map(function (p) { return p.p; });
+        const rawMin = Math.min.apply(null, prices);
+        const rawMax = Math.max.apply(null, prices);
+        const pSpan = (rawMax - rawMin) || (rawMin * 0.02) || 1;
+        const yOf = function (p) { return innerTop + (1 - (p - rawMin) / pSpan) * innerH; };
+
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(padL, topY, plotW, laneH);
+
+        const midY = innerTop + innerH / 2;
+        ctx.save();
+        ctx.strokeStyle = '#F1F5F9';
+        ctx.beginPath();
+        ctx.moveTo(padL + 1, midY);
+        ctx.lineTo(padL + plotW - 1, midY);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillStyle = '#64748B';
+        ctx.textAlign = 'right';
+        ctx.fillText(fmtPx(rawMax), padL - 6, innerTop + 4);
+        ctx.fillText(fmtPx((rawMax + rawMin) / 2), padL - 6, midY + 3);
+        ctx.fillText(fmtPx(rawMin), padL - 6, innerBot + 2);
+
+        const startPx = arr[0].p;
+        const lastPt = arr[arr.length - 1];
+        const endPx = lastPt.p;
+        const periodRet = startPx > 0 ? ((endPx / startPx) - 1) * 100 : 0;
+        const yStart = yOf(startPx);
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148,163,184,0.6)';
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(padL, yStart);
+        ctx.lineTo(padL + plotW, yStart);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.beginPath();
+        arr.forEach(function (pt, idx) {
+          const px = xOf(pt.t), py = yOf(pt.p);
+          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.lineTo(xOf(lastPt.t), botY - 1);
+        ctx.lineTo(xOf(arr[0].t), botY - 1);
+        ctx.closePath();
+        ctx.fillStyle = a.color + '14';
+        ctx.fill();
+
+        ctx.beginPath();
+        arr.forEach(function (pt, idx) {
+          const px = xOf(pt.t), py = yOf(pt.p);
+          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.strokeStyle = a.color;
+        ctx.lineWidth = 1.85;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.save();
+        ctx.font = 'bold 11px sans-serif';
+        ctx.fillStyle = a.color;
+        ctx.textAlign = 'left';
+        ctx.fillText(a.sym, padL + 7, topY + 13);
+        const symW = ctx.measureText(a.sym).width;
+        ctx.font = '10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillStyle = '#475569';
+        ctx.fillText(
+          '起点 ' + fmtPx(startPx) + ' → 今 ' + fmtPx(endPx) + ' (' + fmtPct(periodRet) + ') · 高 ' + fmtPx(rawMax) + ' / 低 ' + fmtPx(rawMin),
+          padL + 13 + symW,
+          topY + 13
+        );
+        ctx.restore();
+
+        const lx = xOf(lastPt.t), ly = yOf(endPx);
+        ctx.save();
+        ctx.fillStyle = a.color + '28';
+        ctx.beginPath();
+        ctx.arc(lx, ly, 6.0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = a.color;
+        ctx.beginPath();
+        ctx.arc(lx, ly, 3.0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = 'bold 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = a.color;
+        ctx.fillText('今 ' + fmtPx(endPx), padL + plotW + 6, Math.min(botY - 12, Math.max(topY + 14, ly - 1)));
+        ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillStyle = periodRet >= 0 ? '#059669' : '#DC2626';
+        ctx.fillText(fmtPct(periodRet), padL + plotW + 6, Math.min(botY - 1, Math.max(topY + 25, ly + 11)));
+        ctx.restore();
+      });
+    } else {
+      // MODE B: Single-Asset Full USD Chart OR Multi-Scale Overlay
+      const singleMode = activeAssets.length === 1;
+      const primaryAsset = activeAssets[0];
+
+      ctx.strokeStyle = '#F1F5F9';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const y = padT + (i / 5) * plotH;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + plotW, y);
+        ctx.stroke();
+      }
+
+      const rightLabels = [];
+      activeAssets.forEach(function (a) {
+        const arr = seriesMap[a.sym] || [];
+        if (arr.length < 2) return;
+        paintedCount++;
+
+        const prices = arr.map(function (p) { return p.p; });
+        const minP = Math.min.apply(null, prices);
+        const maxP = Math.max.apply(null, prices);
+        const padSpan = ((maxP - minP) || (minP * 0.02) || 1) * 0.08;
+        const lo = Math.max(0, minP - padSpan);
+        const hi = maxP + padSpan;
+        const yOf = function (p) { return padT + (1 - (p - lo) / (hi - lo)) * plotH; };
+
+        if (a.sym === primaryAsset.sym) {
+          ctx.font = '10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.fillStyle = singleMode ? '#0F2537' : a.color;
+          ctx.textAlign = 'right';
+          for (let i = 0; i <= 5; i++) {
+            const val = hi - (i / 5) * (hi - lo);
+            ctx.fillText(fmtPx(val), padL - 6, padT + (i / 5) * plotH + 3.5);
+          }
+        }
+
+        if (singleMode) {
+          const yStart = yOf(arr[0].p);
+          ctx.save();
+          ctx.strokeStyle = '#94A3B8';
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(padL, yStart);
+          ctx.lineTo(padL + plotW, yStart);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.strokeStyle = a.color;
+        ctx.lineWidth = (singleMode || a.sym === 'BTC') ? 2.2 : 1.85;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        arr.forEach(function (pt, idx) {
+          const px = xOf(pt.t), py = yOf(pt.p);
+          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        const last = arr[arr.length - 1];
+        const lx = xOf(last.t), ly = yOf(last.p);
+        ctx.fillStyle = a.color + '28';
+        ctx.beginPath();
+        ctx.arc(lx, ly, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = a.color;
+        ctx.beginPath();
+        ctx.arc(lx, ly, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        rightLabels.push({ sym: a.sym, color: a.color, y: ly, text: a.sym + ' ' + fmtPx(last.p) });
+      });
+
+      rightLabels.sort(function (a, b) { return a.y - b.y; });
+      for (let k = 1; k < rightLabels.length; k++) {
+        if (rightLabels[k].y - rightLabels[k - 1].y < 14) rightLabels[k].y = rightLabels[k - 1].y + 14;
+      }
+      rightLabels.forEach(function (lbl) {
+        ctx.font = 'bold 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillStyle = lbl.color;
+        ctx.textAlign = 'left';
+        ctx.fillText(lbl.text, padL + plotW + 6, Math.min(padT + plotH + 2, Math.max(padT + 8, lbl.y + 3)));
+      });
+    }
+
+    // Shared X-axis dates + explicit right-edge "今 HH:mm"
+    ctx.font = '10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillStyle = '#64748B';
+    ctx.textAlign = 'center';
+    for (let j = 0; j < 6; j++) {
+      const ts = minT + (j / 6) * spanT;
+      ctx.fillText(new Date(ts * 1000).toISOString().slice(0, 10), xOf(ts), H - 8);
+    }
+    ctx.font = 'bold 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.fillStyle = '#1E3A8A';
+    ctx.textAlign = 'right';
+    const shortHm = (STATE.hktShort || '').slice(0, 5);
+    ctx.fillText('今 ' + shortHm, padL + plotW + 2, H - 8);
+
+    // Crosshair line
+    if (typeof hoverX === 'number' && hoverX >= padL && hoverX <= W - padR) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(15,37,55,0.45)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(hoverX, padT);
+      ctx.lineTo(hoverX, padT + plotH);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    canvas.__meta = { minT: minT, maxT: maxT, spanT: spanT, g: { padL: padL, padR: padR, padT: padT, padB: padB, plotW: plotW, plotH: plotH }, W: W, H: H };
+    canvas.__paintedSeries = paintedCount;
+  }
+
+  function setupChartInteractions() {
+    const canvas = document.getElementById('mainChart');
+    const tip = document.getElementById('chartTooltip');
+    if (!canvas || !tip) return;
+
+    const handleMove = function (clientX) {
+      const meta = canvas.__meta;
+      if (!meta) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      if (x < meta.g.padL || x > meta.W - meta.g.padR) {
+        tip.style.display = 'none';
+        drawMainChart();
+        return;
+      }
+      drawMainChart(x);
+      const t = meta.minT + ((x - meta.g.padL) / meta.g.plotW) * meta.spanT;
+      const isNearNow = Math.abs(meta.maxT - t) <= 18 * 3600;
+      const dStr = isNearNow ? ('实时「今」 ' + STATE.hktTime) : new Date(t * 1000).toISOString().slice(0, 10);
+      const startDateStr = new Date(meta.minT * 1000).toISOString().slice(0, 10);
+
+      let html = '<div style="font-weight:700;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:3px;">' + dStr + ' <span style="font-weight:400;opacity:0.8;">(起点 ' + startDateStr + ')</span></div>';
+      CURVE_ASSETS.forEach(function (a) {
+        if (!STATE.visibleCurves[a.sym]) return;
+        const arr = getWindowSeries(a.sym);
+        if (!arr.length) return;
+        let best = arr[0], bestDiff = Math.abs(arr[0].t - t);
+        for (let i = 1; i < arr.length; i++) {
+          const diff = Math.abs(arr[i].t - t);
+          if (diff < bestDiff) { bestDiff = diff; best = arr[i]; }
+        }
+        const winRet = arr[0].p > 0 ? ((best.p / arr[0].p) - 1) * 100 : 0;
+        html += '<div style="display:flex;justify-content:space-between;gap:14px;"><span>' + a.sym + '</span><span class="num"><strong>' + fmtPx(best.p) + '</strong> (' + fmtPct(winRet) + ')</span></div>';
+      });
+
+      const nearEv = getVisibleCurveEvents().find(function (ev) {
+        const es = Math.floor(new Date(ev.date + 'T00:00:00Z').getTime() / 1000);
+        return Math.abs(es - t) <= 4 * 86400;
+      });
+      if (nearEv) {
+        html += '<div style="margin-top:4px;padding-top:3px;border-top:1px solid rgba(255,255,255,0.2);color:#FDE68A;">' + nearEv.id + ' ' + nearEv.date + ' · ' + escHtml(nearEv.text) + '</div>';
+      }
+
+      tip.innerHTML = html;
+      tip.style.display = 'block';
+      const tipX = (x + 18 + tip.offsetWidth > meta.W) ? Math.max(8, x - tip.offsetWidth - 14) : x + 14;
+      tip.style.left = tipX + 'px';
+      tip.style.top = '16px';
+    };
+
+    canvas.addEventListener('mousemove', function (e) { handleMove(e.clientX); });
+    canvas.addEventListener('mouseleave', function () {
+      if (STATE.lockedEventIdx < 0) {
+        tip.style.display = 'none';
+        drawMainChart();
+      }
+    });
+    canvas.addEventListener('touchmove', function (e) {
+      if (e.touches && e.touches[0]) handleMove(e.touches[0].clientX);
+    }, { passive: true });
+    canvas.addEventListener('touchend', function () {
+      if (STATE.lockedEventIdx < 0) {
+        tip.style.display = 'none';
+        drawMainChart();
+      }
+    });
+  }
+
+  function renderMacroStrip() {
+    const grid = document.getElementById('macroGrid');
+    if (!grid) return;
+    const m = STATE.macro;
+    const fBtc = Number.isFinite(m.hlFunding.BTC) ? m.hlFunding.BTC.toFixed(1) + '%' : '—';
+    const fEth = Number.isFinite(m.hlFunding.ETH) ? m.hlFunding.ETH.toFixed(1) + '%' : '—';
+    const fZec = Number.isFinite(m.hlFunding.ZEC) ? m.hlFunding.ZEC.toFixed(1) + '%' : '—';
+
+    grid.innerHTML = [
+      {
+        lbl: '全网链上 DeFi TVL',
+        val: fmtUsd(m.totalTvl),
+        sub: '24h 协议加权变动 <strong class="num ' + ((m.tvlChg1d || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(m.tvlChg1d) + '</strong>'
+      },
+      {
+        lbl: '全市场稳定币总规模',
+        val: fmtUsd(m.stableTotal),
+        sub: '7d 净流 <strong class="num ' + (m.stableChg7d >= 0 ? 'up' : 'down') + '">' + fmtUsd(m.stableChg7d, true) + ' (' + fmtPct(m.stableChg7dPct) + ')</strong>'
+      },
+      {
+        lbl: 'Hyperliquid 全站 OI',
+        val: fmtUsd(m.hlOi),
+        sub: '24h 永续成交额 <strong class="num">' + fmtUsd(m.hlVol24h) + '</strong>'
+      },
+      {
+        lbl: '主流永续年化资金费率',
+        val: 'BTC ' + fBtc,
+        sub: 'ETH ' + fEth + ' · ZEC ' + fZec + ' (Hyperliquid)'
+      },
+      {
+        lbl: '全球加密总市值 (CG)',
+        val: m.cgMcap ? fmtUsd(m.cgMcap) : '限流隔离中',
+        sub: m.cgMcap
+          ? ('24h <strong class="num ' + ((m.cgChg24h || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(m.cgChg24h) + '</strong> · BTC.D ' + (m.cgBtcDom ? m.cgBtcDom.toFixed(1) + '%' : '—'))
+          : 'CoinGecko 限流不影响其余链上数据'
+      }
+    ].map(function (c) {
+      return (
+        '<div class="macro-card">' +
+          '<div class="macro-lbl">' + c.lbl + '</div>' +
+          '<div class="macro-val num">' + c.val + '</div>' +
+          '<div class="macro-sub">' + c.sub + '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  window.renderInsights = function (withPulse) {
+    const listEl = document.getElementById('insightsList');
+    const badge = document.getElementById('insightsSyncBadge');
+    const box = document.getElementById('insightsBox');
+    if (!listEl) return;
+
+    const lines = [];
+
+    // 1. Sector strength (7d)
+    const validSecs = STATE.sectors.filter(function (s) { return Number.isFinite(s.chg7d) && s.value > 1e8; });
+    if (validSecs.length >= 2) {
+      const by7d = validSecs.slice().sort(function (a, b) { return b.chg7d - a.chg7d; });
+      const top = by7d[0], bot = by7d[by7d.length - 1];
+      lines.push('<strong>赛道强弱分化（7d 链上 TVL 维度）</strong>：近 7 日领涨赛道为 <strong>' + escHtml(top.name) + '</strong>（<span class="num up">' + fmtPct(top.chg7d) + '</span>，占比 ' + top.share.toFixed(1) + '%），承压最深为 <strong>' + escHtml(bot.name) + '</strong>（<span class="num down">' + fmtPct(bot.chg7d) + '</span>）。');
+    }
+
+    // 2. Last year to live "今" asset divergence
+    const btcArr = getWindowSeries('BTC'), bnbArr = getWindowSeries('BNB'), zecArr = getWindowSeries('ZEC');
+    if (btcArr.length >= 2 && zecArr.length >= 2) {
+      const bRet = ((btcArr[btcArr.length - 1].p / btcArr[0].p) - 1) * 100;
+      const bnbRet = bnbArr.length >= 2 ? ((bnbArr[bnbArr.length - 1].p / bnbArr[0].p) - 1) * 100 : null;
+      const zRet = ((zecArr[zecArr.length - 1].p / zecArr[0].p) - 1) * 100;
+      lines.push('<strong>' + getActiveRangeLabel() + ' 价格剪刀差</strong>：ZEC 现价 <strong class="num">' + fmtPx(zecArr[zecArr.length - 1].p) + '</strong>（区间 <strong class="num ' + (zRet >= 0 ? 'up' : 'down') + '">' + fmtPct(zRet) + '</strong>），同期 BTC 现价 <span class="num">' + fmtPx(btcArr[btcArr.length - 1].p) + ' (' + fmtPct(bRet) + ')</span>' + (bnbRet !== null ? '、BNB <span class="num">' + fmtPx(bnbArr[bnbArr.length - 1].p) + ' (' + fmtPct(bnbRet) + ')</span>' : '') + '，抗量子隐私叙事延续独立 Alpha。');
+    }
+
+    // 3. Stablecoin liquidity
+    const m = STATE.macro;
+    if (m.stableTotal > 0) {
+      const flowWord = m.stableChg7d >= 0 ? '净增发流入' : '净赎回流出';
+      lines.push('<strong>稳定币底池资金流向</strong>：全市场稳定币总规模 <strong class="num">' + fmtUsd(m.stableTotal) + '</strong>，近 7 日呈 <strong class="num ' + (m.stableChg7d >= 0 ? 'up' : 'down') + '">' + flowWord + ' ' + fmtUsd(Math.abs(m.stableChg7d)) + ' (' + fmtPct(m.stableChg7dPct) + ')</strong>，24h 变动 <span class="num">' + fmtUsd(m.stableChg1d, true) + '</span>。');
+    }
+
+    // 4. Hyperliquid OI & Funding
+    if (m.hlOi > 0) {
+      const fBtc = Number.isFinite(m.hlFunding.BTC) ? m.hlFunding.BTC.toFixed(1) + '%' : '—';
+      const fZec = Number.isFinite(m.hlFunding.ZEC) ? m.hlFunding.ZEC.toFixed(1) + '%' : '—';
+      lines.push('<strong>链上衍生品持仓与杠杆情绪</strong>：Hyperliquid 全站未平仓合约 <strong class="num">' + fmtUsd(m.hlOi) + '</strong>（24h 成交 <span class="num">' + fmtUsd(m.hlVol24h) + '</span>），当前年化资金费率 BTC <span class="num">' + fBtc + '</span> / ZEC <span class="num">' + fZec + '</span>。');
+    }
+
+    // 5. Four monitored chains marginal signal
+    const rh = STATE.chains4.robinhood;
+    const xyz = STATE.hip3.dexList.find(function (d) { return d.name.toLowerCase().indexOf('xyz') >= 0; });
+    const xyzPct = (xyz && STATE.hip3.totalVol24h > 0) ? ((xyz.vol24h / STATE.hip3.totalVol24h) * 100).toFixed(1) + '%' : '—';
+    lines.push('<strong>四大重点公链边际信号</strong>：Robinhood Chain 当前 TVL <span class="num">' + fmtUsd(rh.tvl) + '</span> / 稳定币 <span class="num">' + fmtUsd(rh.stableTotal) + '</span>（24h 链费用 ' + fmtUsd(rh.fees24h) + '）；Hyperliquid HIP-3 24h 成交 <span class="num">' + fmtUsd(STATE.hip3.totalVol24h) + '</span>，其中 <strong>trade.xyz</strong> 占 <strong class="num">' + xyzPct + '</strong>。');
+
+    // 6. PQC Sector & Equities live signal
+    const pqcToks = STATE.pqc.tokens || [];
+    const pqcEqs = STATE.pqc.equities || [];
+    if (pqcToks.length || pqcEqs.length) {
+      const pqcTot = pqcToks.reduce(function (s, t) { return s + (Number(t.mcap) || 0); }, 0);
+      const pqcExZec = pqcToks.filter(function (t) { return t.id !== 'zcash'; }).reduce(function (s, t) { return s + (Number(t.mcap) || 0); }, 0);
+      const top7dPqc = pqcToks.filter(function (t) { return Number.isFinite(t.chg7d); }).sort(function (a, b) { return b.chg7d - a.chg7d; })[0];
+      const pureEq = pqcEqs.filter(function (e) { return e.group === 'pqc_pure' && Number.isFinite(e.price); });
+      const eqSummary = pureEq.map(function (e) {
+        return e.symbol + ' <span class="num ' + ((e.chg5dPct || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(e.chg5dPct) + '</span>';
+      }).join(' / ');
+      lines.push('<strong>PQC 抗量子赛道共振</strong>：CoinGecko Quantum-Resistant 总市值 <strong class="num">' + fmtUsd((STATE.pqc.category && STATE.pqc.category.market_cap) || pqcTot) + '</strong>（剔除 ZEC 后原生/混合层 <span class="num">' + fmtUsd(pqcExZec) + '</span>）' +
+        (top7dPqc ? '，7d 领涨代币 <strong>' + escHtml(top7dPqc.symbol) + '</strong> (<span class="num ' + (top7dPqc.chg7d >= 0 ? 'up' : 'down') + '">' + fmtPct(top7dPqc.chg7d) + '</span>)' : '') +
+        (eqSummary ? '；美股纯正 PQC 标的近 5 日表现：' + eqSummary : '') + '。');
+    }
+
+    listEl.innerHTML = lines.map(function (l) { return '<li>' + l + '</li>'; }).join('');
+    if (badge) badge.textContent = '已同步 ' + STATE.hktShort;
+    if (withPulse && box) {
+      box.classList.remove('pulse');
+      void box.offsetWidth;
+      box.classList.add('pulse');
+      setTimeout(function () { box.classList.remove('pulse'); }, 750);
+    }
+  };
+
+  function getActivePanoRows() {
+    if (STATE.panoTab === 'sectors') return STATE.sectors.slice();
+    if (STATE.panoTab === 'chains') return STATE.topChains.slice();
+    if (STATE.panoTab === 'cg') return STATE.cgCategories.slice();
+    if (STATE.panoTab === 'pqc') {
+      const pqcToks = STATE.pqc.tokens || [];
+      const tot = pqcToks.reduce(function (s, t) { return s + (Number(t.mcap) || 0); }, 0) || 1;
+      return pqcToks.map(function (t) {
+        return {
+          name: t.symbol + ' (' + t.name + ')',
+          value: t.mcap,
+          share: (t.mcap / tot) * 100,
+          chg1d: t.chg24h,
+          chg7d: t.chg7d,
+          meta: t.tierLabel + ' · ' + t.mech
+        };
+      });
+    }
+    if (STATE.panoTab === 'perps') {
+      const st = STATE.topStables.slice(0, 6).map(function (s) {
+        return { name: '[稳定币] ' + s.symbol, value: s.value, share: s.share, chg1d: s.chg1d, chg7d: s.chg7d, meta: '7d 净流 ' + fmtUsd(s.delta7d, true) };
+      });
+      const pp = STATE.topHlPerps.slice(0, 8).map(function (p) {
+        return { name: '[永续] ' + p.name, value: p.value, share: STATE.macro.hlOi > 0 ? (p.value / STATE.macro.hlOi) * 100 : 0, chg1d: p.chg1d, chg7d: p.funding, meta: '24h量 ' + fmtUsd(p.vol24h) };
+      });
+      return st.concat(pp);
+    }
+    return [];
+  }
+
+  function renderPanorama() {
+    const barsEl = document.getElementById('panoBars');
+    const tblWrap = document.getElementById('panoTableWrap');
+    if (!barsEl || !tblWrap) return;
+
+    const rows = getActivePanoRows();
+    if (!rows.length) {
+      const msg = (STATE.panoTab === 'cg' && STATE.cgError)
+        ? ('CoinGecko 公共接口触发限流（' + STATE.cgError + '），已自动隔离，请切换左侧「链上 TVL 赛道」或「公链格局」查看实时数据。')
+        : (STATE.panoTab === 'pqc' && STATE.pqc.tokenError)
+        ? ('CoinGecko PQC 接口限流（' + STATE.pqc.tokenError + '），已自动隔离，请查看下方第五板块上市公司及公开行业进展。')
+        : '正在拉取实时赛道数据...';
+      barsEl.innerHTML = '<div style="padding:28px 12px;text-align:center;color:var(--muted);">' + escHtml(msg) + '</div>';
+      tblWrap.innerHTML = '<div style="padding:28px 12px;text-align:center;color:var(--muted);">暂无数据</div>';
+      return;
+    }
+
+    const col = STATE.sortCol;
+    const mul = STATE.sortDir === 'asc' ? 1 : -1;
+    rows.sort(function (a, b) {
+      if (col === 'name') return String(a.name).localeCompare(String(b.name)) * mul;
+      const av = Number.isFinite(a[col]) ? a[col] : -1e18;
+      const bv = Number.isFinite(b[col]) ? b[col] : -1e18;
+      return (av - bv) * mul;
+    });
+
+    const maxVal = Math.max.apply(null, rows.map(function (r) { return r.value || 0; })) || 1;
+    barsEl.innerHTML = rows.slice(0, 10).map(function (r, idx) {
+      const w = Math.max(2, (r.value / maxVal) * 100);
+      const fillCol = idx === 0 ? '#0F2537' : (idx < 3 ? '#1E3A8A' : '#3B82F6');
+      const chgShow = Number.isFinite(r.chg7d) ? r.chg7d : r.chg1d;
+      return (
+        '<div class="bar-item">' +
+          '<div class="bar-row-top">' +
+            '<span style="font-weight:600;color:var(--navy);">' + escHtml(r.name) + '</span>' +
+            '<span class="num"><strong>' + fmtUsd(r.value) + '</strong> <span class="muted">(' + (r.share || 0).toFixed(1) + '%)</span> ' +
+              '<span class="' + ((chgShow || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(chgShow) + '</span>' +
+            '</span>' +
+          '</div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + w.toFixed(1) + '%;background:' + fillCol + ';"></div></div>' +
+        '</div>'
+      );
+    }).join('');
+
+    const col7Label = STATE.panoTab === 'perps' ? '7d / 年化费率' : '7d 变动';
+    const arrow = function (k) { return STATE.sortCol === k ? (STATE.sortDir === 'desc' ? ' ↓' : ' ↑') : ''; };
+
+    tblWrap.innerHTML =
+      '<table>' +
+        '<thead><tr>' +
+          '<th class="sortable" onclick="sortPano(\'name\')">赛道 / 标的' + arrow('name') + '</th>' +
+          '<th class="r sortable" onclick="sortPano(\'value\')">规模 (USD)' + arrow('value') + '</th>' +
+          '<th class="r sortable" onclick="sortPano(\'share\')">占比' + arrow('share') + '</th>' +
+          '<th class="r sortable" onclick="sortPano(\'chg1d\')">24h' + arrow('chg1d') + '</th>' +
+          '<th class="r sortable" onclick="sortPano(\'chg7d\')">' + col7Label + arrow('chg7d') + '</th>' +
+          '<th>核心构成 / 备注</th>' +
+        '</tr></thead>' +
+        '<tbody>' +
+          rows.map(function (r) {
+            return (
+              '<tr>' +
+                '<td style="font-weight:600;color:var(--navy);">' + escHtml(r.name) + '</td>' +
+                '<td class="r num" style="font-weight:700;">' + fmtUsd(r.value) + '</td>' +
+                '<td class="r num">' + (Number.isFinite(r.share) ? r.share.toFixed(1) + '%' : '—') + '</td>' +
+                '<td class="r num ' + ((r.chg1d || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(r.chg1d) + '</td>' +
+                '<td class="r num ' + ((r.chg7d || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(r.chg7d) + '</td>' +
+                '<td class="muted" style="font-size:11px;">' + escHtml(r.meta || '—') + '</td>' +
+              '</tr>'
+            );
+          }).join('') +
+        '</tbody>' +
+      '</table>';
+  }
+
+  // ==================== 7. SECTION 4: SVG DONUT PIE & FOUR CHAINS ====================
+  function buildDonutPieSvg(items, centerLabel, centerVal) {
+    const valid = (items || []).filter(function (x) { return x && x.value > 0; });
+    const total = valid.reduce(function (s, x) { return s + x.value; }, 0);
+    if (!valid.length || total <= 0) {
+      return (
+        '<svg class="chain-pie-svg" width="112" height="112" viewBox="0 0 112 112">' +
+          '<circle cx="56" cy="56" r="40" fill="none" stroke="#E2E8F0" stroke-width="18"/>' +
+          '<text x="56" y="59" text-anchor="middle" font-size="10" fill="#64748B">待同步</text>' +
+        '</svg>'
+      );
+    }
+
+    const r = 40, cx = 56, cy = 56, circ = 2 * Math.PI * r;
+    let offset = 0;
+    const segs = valid.map(function (item, idx) {
+      const frac = item.value / total;
+      const len = frac * circ;
+      const color = PIE_COLORS[idx % PIE_COLORS.length];
+      const circle = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="18" stroke-dasharray="' + len.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')" />';
+      offset += len;
+      return circle;
+    }).join('');
+
+    return (
+      '<svg class="chain-pie-svg" width="112" height="112" viewBox="0 0 112 112">' +
+        segs +
+        '<text x="56" y="52" text-anchor="middle" font-size="9.5" fill="#64748B" font-weight="600">' + escHtml(centerLabel) + '</text>' +
+        '<text x="56" y="66" text-anchor="middle" font-size="11.5" fill="#0F2537" font-weight="800" font-family="monospace">' + escHtml(centerVal) + '</text>' +
+      '</svg>'
+    );
+  }
+
+  function buildPieLegendHtml(items) {
+    const valid = (items || []).filter(function (x) { return x && x.value > 0; });
+    const total = valid.reduce(function (s, x) { return s + x.value; }, 0) || 1;
+    if (!valid.length) return '<div class="muted">等待链上稳定币/合约数据返回...</div>';
+    return valid.map(function (it, idx) {
+      const pct = ((it.value / total) * 100).toFixed(1) + '%';
+      return (
+        '<div class="pie-leg-row">' +
+          '<div class="pie-leg-left"><span class="pie-dot" style="background:' + PIE_COLORS[idx % PIE_COLORS.length] + ';"></span><span style="font-weight:600;color:var(--navy);">' + escHtml(it.symbol || it.name) + '</span></div>' +
+          '<span class="num"><strong>' + fmtUsd(it.value) + '</strong> <span class="muted">(' + pct + ')</span></span>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function renderFourChains() {
+    const rh = STATE.chains4.robinhood;
+    const arc = STATE.chains4.arc;
+    const tp = STATE.chains4.tempo;
+    const hl = STATE.chains4.hyperliquid;
+    const xyz = STATE.hip3.dexList.find(function (d) { return d.name.toLowerCase().indexOf('xyz') >= 0; });
+
+    // Summary Table
+    const sumEl = document.getElementById('fourChainsSummary');
+    if (sumEl) {
+      const rows = [
+        { name: 'Robinhood Chain', type: 'Arbitrum Orbit L2 · 股票代币/零售入口', tvl: rh.tvl, vol: rh.dex24h, stables: rh.stableTotal, infra: fmtUsd(rh.fees24h) + ' / 净 ' + fmtUsd(rh.rev24h), focus: '203 只股票代币 · USDG 主导 · 股票计价池' },
+        { name: 'Arc (Circle)', type: '机构级合规 L1 · USDC 原生 Gas', tvl: arc.tvl, vol: arc.dex24h, stables: arc.stableTotal, infra: '区块强制买盘销毁 ARC', focus: 'StableFX 外汇 · x402 Agent · 现金+生息双桶' },
+        { name: 'Tempo (Stripe × Paradigm)', type: '支付专用 L1 · 零原生代币', tvl: tp.tvl, vol: tp.dex24h, stables: tp.stableTotal, infra: '$0 (稳定币直付验证者)', focus: 'MPP 机器支付 · ISO 20022 机构清算 ($3B 年化)' },
+        { name: 'Hyperliquid L1 + HIP-3', type: '自研订单簿 L1 · 链上清算所', tvl: hl.tvl, vol: hl.perp24h, stables: hl.stableTotal, infra: fmtUsd(hl.fees24h) + ' / 回购 ' + fmtUsd(hl.rev24h), focus: 'HIP-3 24h ' + fmtUsd(STATE.hip3.totalVol24h) + ' · trade.xyz 主导' }
+      ];
+      sumEl.innerHTML =
+        '<table>' +
+          '<thead><tr><th>公链</th><th>定位架构</th><th class="r">链上 TVL</th><th class="r">24h 交易量</th><th class="r">稳定币规模</th><th class="r">链基建费用 / 捕获</th><th>核心差异化监测锚</th></tr></thead>' +
+          '<tbody>' +
+            rows.map(function (r) {
+              return (
+                '<tr>' +
+                  '<td style="font-weight:700;color:var(--navy);">' + r.name + '</td>' +
+                  '<td class="muted">' + r.type + '</td>' +
+                  '<td class="r num" style="font-weight:700;">' + fmtUsd(r.tvl) + '</td>' +
+                  '<td class="r num">' + fmtUsd(r.vol) + '</td>' +
+                  '<td class="r num">' + fmtUsd(r.stables) + '</td>' +
+                  '<td class="r num">' + r.infra + '</td>' +
+                  '<td>' + r.focus + '</td>' +
+                '</tr>'
+              );
+            }).join('') +
+          '</tbody>' +
+        '</table>';
+    }
+
+    // 4.1 Robinhood Chain
+    const cRh = document.getElementById('cardRobinhood');
+    if (cRh) {
+      cRh.innerHTML =
+        '<div class="chain-hdr">' +
+          '<h3><span>4.1 Robinhood Chain</span><span class="chain-tag">股票代币 × Arbitrum L2</span></h3>' +
+          '<span class="muted" style="font-size:10.5px;">DeFiLlama 实时 + 公开基线</span>' +
+        '</div>' +
+        '<div class="chain-body">' +
+          '<div class="mini-stats">' +
+            '<div class="mini-stat"><div class="ml">链上 TVL</div><div class="mv num">' + fmtUsd(rh.tvl) + '</div><div class="ms">去重需剔除 syrupUSDG</div></div>' +
+            '<div class="mini-stat"><div class="ml">24h DEX 成交</div><div class="mv num">' + fmtUsd(rh.dex24h) + '</div><div class="ms">7d ' + fmtUsd(rh.dex7d) + '</div></div>' +
+            '<div class="mini-stat"><div class="ml">链基建毛费 (24h)</div><div class="mv num">' + fmtUsd(rh.fees24h) + '</div><div class="ms">排序器净收入 ' + fmtUsd(rh.rev24h) + '</div></div>' +
+            '<div class="mini-stat"><div class="ml">稳定币总规模</div><div class="mv num">' + fmtUsd(rh.stableTotal) + '</div><div class="ms">USDG / USDe 主导</div></div>' +
+          '</div>' +
+          '<div class="pie-box">' +
+            buildDonutPieSvg(rh.stablePie, '稳定币分布', fmtUsd(rh.stableTotal)) +
+            '<div class="pie-legend">' +
+              '<div style="font-weight:700;color:var(--navy);margin-bottom:2px;">主导稳定币占比（实时）</div>' +
+              buildPieLegendHtml(rh.stablePie) +
+            '</div>' +
+          '</div>' +
+          '<div class="research-note">' +
+            '<div><strong>股票代币监测 [公开投研基线]：</strong>当前在架可组合股票代币 <strong>' + RESEARCH_BASELINES.robinhood.stockCountCurrent + ' 只</strong>（较 9 月 Stockyard 快照 ' + RESEARCH_BASELINES.robinhood.stockCountSept + ' 只净变动 <strong>0 只</strong>）；总市值 <strong>' + RESEARCH_BASELINES.robinhood.stockMcapNote + '</strong>，占比 <strong>' + RESEARCH_BASELINES.robinhood.stockDomNote + '</strong>。</div>' +
+            '<div style="margin-top:4px;"><strong>可组合深度与收入漏斗：</strong>' + RESEARCH_BASELINES.robinhood.stockPoolsNote + '；' + RESEARCH_BASELINES.robinhood.creditNote + '；' + RESEARCH_BASELINES.robinhood.feeSplitNote + '。</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // 4.2 Arc (Circle)
+    const cArc = document.getElementById('cardArc');
+    if (cArc) {
+      const usdcRow = (arc.stablePie || []).find(function (x) { return String(x.symbol).toUpperCase() === 'USDC'; });
+      const usdcShare = (usdcRow && arc.stableTotal > 0) ? ((usdcRow.value / arc.stableTotal) * 100).toFixed(1) + '%' : '—';
+      const protoBars = (arc.topProtos || []).length
+        ? arc.topProtos.map(function (p) {
+            const pct = arc.topProtos[0].tvl > 0 ? Math.max(8, (p.tvl / arc.topProtos[0].tvl) * 100) : 10;
+            return '<div style="margin-bottom:5px;"><div style="display:flex;justify-content:space-between;font-size:11px;"><span><strong>' + escHtml(p.name) + '</strong> <span class="muted">(' + escHtml(p.cat) + ')</span></span><span class="num">' + fmtUsd(p.tvl) + '</span></div><div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%;background:#1E3A8A;"></div></div></div>';
+          }).join('')
+        : '<div class="muted" style="font-size:11px;">DeFiLlama 暂未收录 Arc 细分借贷/DEX 协议，重点监测 StableFX 与 BUIDL/USYC 机构结算层。</div>';
+
+      cArc.innerHTML =
+        '<div class="chain-hdr">' +
+          '<h3><span>4.2 Arc (Circle)</span><span class="chain-tag">金融 OS × ARC 强制买盘</span></h3>' +
+          '<span class="muted" style="font-size:10.5px;">USDC 原生 Gas · 11 家机构验证者</span>' +
+        '</div>' +
+        '<div class="chain-body">' +
+          '<div class="mini-stats">' +
+            '<div class="mini-stat"><div class="ml">链上 TVL</div><div class="mv num">' + fmtUsd(arc.tvl) + '</div><div class="ms">借贷/DEX 实时聚合</div></div>' +
+            '<div class="mini-stat"><div class="ml">DEX 聚合量 (24h)</div><div class="mv num">' + fmtUsd(arc.dex24h) + '</div><div class="ms">7d ' + fmtUsd(arc.dex7d) + '</div></div>' +
+            '<div class="mini-stat"><div class="ml">稳定币规模</div><div class="mv num">' + fmtUsd(arc.stableTotal) + '</div><div class="ms">USDC 占比 ' + usdcShare + '</div></div>' +
+            '<div class="mini-stat"><div class="ml">StableFX 7d 量</div><div class="mv num">$18.7M</div><div class="ms">+176% · 0 bps 点差</div></div>' +
+          '</div>' +
+          '<div style="border:1px solid var(--border);border-radius:6px;padding:9px 10px;">' +
+            '<div style="font-weight:700;color:var(--navy);font-size:11px;margin-bottom:6px;">Arc 链上头部借贷与 DEX 协议（DeFiLlama 实时）</div>' +
+            protoBars +
+          '</div>' +
+          '<div class="research-note">' +
+            '<div><strong>StableFX 与 Agent 支付 [公开投研基线]：</strong>' + RESEARCH_BASELINES.arc.stableFxNote + '；' + RESEARCH_BASELINES.arc.agentNote + '。</div>' +
+            '<div style="margin-top:4px;"><strong>GENIUS 双桶反击与价值捕获：</strong>' + RESEARCH_BASELINES.arc.dualBucketNote + '；' + RESEARCH_BASELINES.arc.tokenNote + '。</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // 4.3 Tempo (Stripe x Paradigm)
+    const cTp = document.getElementById('cardTempo');
+    if (cTp) {
+      cTp.innerHTML =
+        '<div class="chain-hdr">' +
+          '<h3><span>4.3 Tempo (Stripe × Paradigm)</span><span class="chain-tag">支付铁路 × 零原生代币</span></h3>' +
+          '<span class="muted" style="font-size:10.5px;">Arc 直接竞品对照</span>' +
+        '</div>' +
+        '<div class="chain-body">' +
+          '<div class="mini-stats">' +
+            '<div class="mini-stat"><div class="ml">链上 TVL</div><div class="mv num">' + fmtUsd(tp.tvl) + '</div><div class="ms">DeFiLlama 实时</div></div>' +
+            '<div class="mini-stat"><div class="ml">24h DEX 成交</div><div class="mv num">' + fmtUsd(tp.dex24h) + '</div><div class="ms">7d ' + fmtUsd(tp.dex7d) + '</div></div>' +
+            '<div class="mini-stat"><div class="ml">稳定币规模</div><div class="mv num">' + fmtUsd(tp.stableTotal) + '</div><div class="ms">pathUSD/多元稳定币</div></div>' +
+            '<div class="mini-stat"><div class="ml">年化支付额 [基线]</div><div class="mv num">~$3.0B</div><div class="ms">Deel / Meta 采用</div></div>' +
+          '</div>' +
+          '<div class="pie-box">' +
+            buildDonutPieSvg(tp.stablePie, '稳定币构成', fmtUsd(tp.stableTotal)) +
+            '<div class="pie-legend">' +
+              '<div style="font-weight:700;color:var(--navy);margin-bottom:2px;">Tempo 稳定币底池结构（实时）</div>' +
+              buildPieLegendHtml(tp.stablePie) +
+            '</div>' +
+          '</div>' +
+          '<div class="vs-strip">' +
+            '<div class="vs-col"><strong style="color:var(--navy);">Arc（金融 OS 路线）</strong><div class="muted" style="margin-top:2px;">发行原生币 ARC，区块结算强制将稳定币费用转买 ARC 并销毁，捕获全栈金融与 FX 活动。</div></div>' +
+            '<div class="vs-col"><strong style="color:var(--navy-mid);">Tempo（中立支付铁路）</strong><div class="muted" style="margin-top:2px;">刻意消灭原生币，费用经 Fee AMM 直付验证者，聚焦 MPP 机器流式支付与 ISO 20022 机构清算。</div></div>' +
+          '</div>' +
+          '<div class="research-note">' +
+            '<div><strong>MPP 与机构转账 [公开投研基线]：</strong>' + RESEARCH_BASELINES.tempo.mppNote + '；' + RESEARCH_BASELINES.tempo.instNote + '；' + RESEARCH_BASELINES.tempo.fundingNote + '。</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // 4.4 Hyperliquid L1 + HIP-3
+    const cHl = document.getElementById('cardHyperliquid');
+    if (cHl) {
+      const metricKey = STATE.hip3Metric;
+      const hip3Total = metricKey === 'oi' ? STATE.hip3.totalOi : STATE.hip3.totalVol24h;
+      const hip3PieItems = STATE.hip3.dexList.map(function (d) {
+        return {
+          symbol: d.name.toLowerCase().indexOf('xyz') >= 0 ? (d.name + ' (trade.xyz)') : d.name,
+          value: metricKey === 'oi' ? d.oi : d.vol24h
+        };
+      }).sort(function (a, b) { return b.value - a.value; });
+
+      const hip3Penetration = (STATE.macro.hlVol24h > 0 && STATE.hip3.totalVol24h > 0)
+        ? ((STATE.hip3.totalVol24h / (STATE.macro.hlVol24h + STATE.hip3.totalVol24h)) * 100).toFixed(1) + '%'
+        : '—';
+
+      const mktRowsHtml = STATE.hip3.xyzTopMarkets.length
+        ? '<div class="table-wrap" style="border:1px solid var(--border);border-radius:6px;"><table><thead><tr><th>trade.xyz 热门合约</th><th class="r">标记价</th><th class="r">24h%</th><th class="r">24h 成交</th><th class="r">未平仓 OI</th></tr></thead><tbody>' +
+            STATE.hip3.xyzTopMarkets.map(function (mk) {
+              return '<tr><td style="font-weight:700;color:var(--navy);">' + escHtml(mk.coin) + '</td><td class="r num">' + fmtPx(mk.markPx) + '</td><td class="r num ' + ((mk.chg24 || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(mk.chg24) + '</td><td class="r num">' + fmtUsd(mk.vol24h) + '</td><td class="r num">' + fmtUsd(mk.oi) + '</td></tr>';
+            }).join('') +
+          '</tbody></table></div>'
+        : '<div class="muted" style="font-size:11px;">正在拉取 Hyperliquid HIP-3 (trade.xyz) 实时美股/指数/大宗合约盘口...</div>';
+
+      cHl.innerHTML =
+        '<div class="chain-hdr">' +
+          '<h3><span>4.4 Hyperliquid L1 + HIP-3</span><span class="chain-tag">链上清算所 × trade.xyz</span></h3>' +
+          '<div class="btn-row">' +
+            '<button class="' + (metricKey === 'vol24h' ? 'btn-active' : '') + '" style="padding:3px 8px;font-size:10.5px;" onclick="setHip3Metric(\'vol24h\')">按 24h 量</button>' +
+            '<button class="' + (metricKey === 'oi' ? 'btn-active' : '') + '" style="padding:3px 8px;font-size:10.5px;" onclick="setHip3Metric(\'oi\')">按 OI 持仓</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="chain-body">' +
+          '<div class="mini-stats">' +
+            '<div class="mini-stat"><div class="ml">链上 TVL</div><div class="mv num">' + fmtUsd(hl.tvl) + '</div><div class="ms">稳定币 ' + fmtUsd(hl.stableTotal) + '</div></div>' +
+            '<div class="mini-stat"><div class="ml">24h 永续成交</div><div class="mv num">' + fmtUsd(hl.perp24h) + '</div><div class="ms">现货 ' + fmtUsd(hl.dex24h) + '</div></div>' +
+            '<div class="mini-stat"><div class="ml">协议毛费 / 回购</div><div class="mv num">' + fmtUsd(hl.fees24h) + '</div><div class="ms">24h 回购 ' + fmtUsd(hl.rev24h) + '</div></div>' +
+            '<div class="mini-stat"><div class="ml">HIP-3 渗透率</div><div class="mv num">' + hip3Penetration + '</div><div class="ms">24h ' + fmtUsd(STATE.hip3.totalVol24h) + '</div></div>' +
+          '</div>' +
+          '<div class="pie-box">' +
+            buildDonutPieSvg(hip3PieItems, metricKey === 'oi' ? 'HIP-3 OI' : 'HIP-3 24h量', fmtUsd(hip3Total)) +
+            '<div class="pie-legend">' +
+              '<div style="font-weight:700;color:var(--navy);margin-bottom:2px;">股票/RWA 合约市场主导 (trade.xyz vs 其他)</div>' +
+              buildPieLegendHtml(hip3PieItems.slice(0, 5)) +
+            '</div>' +
+          '</div>' +
+          mktRowsHtml +
+          '<div class="research-note">' +
+            '<div><strong>HIP-3 / HIP-4 投研锚点 [公开投研基线]：</strong>' + RESEARCH_BASELINES.hyperliquid.rwaThesisNote + '；' + RESEARCH_BASELINES.hyperliquid.hip4Note + '。</div>' +
+          '</div>' +
+        '</div>';
+    }
+  }
+
+  function renderPqcSection() {
+    const kpiEl = document.getElementById('pqcKpiGrid');
+    const barEl = document.getElementById('pqcFilterBar');
+    const bodyEl = document.getElementById('pqcMainBody');
+    if (!kpiEl || !barEl || !bodyEl) return;
+
+    // Update sub-tab active buttons
+    const tabMap = { tokens: 'pqcTabTokens', equities: 'pqcTabEquities', eco: 'pqcTabEco' };
+    Object.keys(tabMap).forEach(function (k) {
+      const btn = document.getElementById(tabMap[k]);
+      if (btn) btn.classList.toggle('btn-active', STATE.pqc.tab === k);
+    });
+
+    const toks = STATE.pqc.tokens || [];
+    const eqs = STATE.pqc.equities || [];
+    const cat = STATE.pqc.category || {};
+
+    const totMcap = toks.reduce(function (s, t) { return s + (Number(t.mcap) || 0); }, 0);
+    const totVol = toks.reduce(function (s, t) { return s + (Number(t.vol24h) || 0); }, 0);
+    const exZecMcap = toks.filter(function (t) { return t.id !== 'zcash'; }).reduce(function (s, t) { return s + (Number(t.mcap) || 0); }, 0);
+    const nativeToks = toks.filter(function (t) { return t.tier === 'native'; });
+    const nativeMcap = nativeToks.reduce(function (s, t) { return s + (Number(t.mcap) || 0); }, 0);
+    const top7d = toks.filter(function (t) { return Number.isFinite(t.chg7d); }).slice().sort(function (a, b) { return b.chg7d - a.chg7d; })[0];
+
+    const pureEqs = eqs.filter(function (e) { return e.group === 'pqc_pure' && Number.isFinite(e.chg5dPct); });
+    const avg5d = pureEqs.length ? (pureEqs.reduce(function (s, e) { return s + e.chg5dPct; }, 0) / pureEqs.length) : null;
+    const pureDetail = pureEqs.map(function (e) { return e.symbol + ' ' + fmtPct(e.chg5dPct); }).join(' · ');
+
+    kpiEl.innerHTML = [
+      {
+        label: 'PQC 加密赛道总市值 (CoinGecko)',
+        val: fmtUsd(cat.market_cap || totMcap),
+        sub: '24h 成交 ' + fmtUsd(cat.volume_24h || totVol) + ' · 收录 ' + toks.length + ' 只标的'
+      },
+      {
+        label: '剔除 ZEC 后原生/混合 PQC 盘',
+        val: fmtUsd(exZecMcap),
+        sub: '原生 PQC L1 (' + nativeToks.length + ' 只) 合计 ' + fmtUsd(nativeMcap)
+      },
+      {
+        label: '7d 领涨抗量子代币',
+        val: top7d ? (escHtml(top7d.symbol) + ' <span class="' + (top7d.chg7d >= 0 ? 'up' : 'down') + '">' + fmtPct(top7d.chg7d) + '</span>') : '—',
+        sub: top7d ? (fmtPx(top7d.price) + ' · 市值 ' + fmtUsd(top7d.mcap)) : '等待 CoinGecko 返回',
+        rawHtml: true
+      },
+      {
+        label: '美股纯正 PQC 标的平均 5D',
+        val: avg5d !== null ? ('<span class="' + (avg5d >= 0 ? 'up' : 'down') + '">' + fmtPct(avg5d) + '</span>') : '—',
+        sub: pureDetail || 'Yahoo Finance（GitHub Actions 每 30 分钟实时同步）',
+        rawHtml: true
+      }
+    ].map(function (c) {
+      return (
+        '<div class="macro-card">' +
+          '<div class="macro-label">' + c.label + '</div>' +
+          '<div class="macro-val num">' + (c.rawHtml ? c.val : escHtml(c.val)) + '</div>' +
+          '<div class="macro-sub">' + escHtml(c.sub) + '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    if (STATE.pqc.tab === 'tokens') {
+      const cntAll = toks.length;
+      const cntNat = toks.filter(function (t) { return t.tier === 'native'; }).length;
+      const cntHyb = toks.filter(function (t) { return t.tier === 'hybrid'; }).length;
+      const cntRoad = toks.filter(function (t) { return t.tier === 'roadmap'; }).length;
+      const f = STATE.pqc.tokenFilter;
+
+      barEl.innerHTML =
+        '<div class="pqc-chip-row">' +
+          '<button class="pqc-chip ' + (f === 'all' ? 'active' : '') + '" onclick="setPqcTokenFilter(\'all\')">全部 PQC 标的 (' + cntAll + ')</button>' +
+          '<button class="pqc-chip ' + (f === 'native' ? 'active' : '') + '" onclick="setPqcTokenFilter(\'native\')">原生 PQC L1 (' + cntNat + ')</button>' +
+          '<button class="pqc-chip ' + (f === 'hybrid' ? 'active' : '') + '" onclick="setPqcTokenFilter(\'hybrid\')">混合/已部署 PQC (' + cntHyb + ')</button>' +
+          '<button class="pqc-chip ' + (f === 'roadmap' ? 'active' : '') + '" onclick="setPqcTokenFilter(\'roadmap\')">隐私/迁移路线 (' + cntRoad + ')</button>' +
+        '</div>' +
+        '<span class="muted" style="font-size:10.5px;">点击表头排序 · 覆盖 Price / MCap / FDV / 24h Vol / 24h / 7d / 30d / 距ATH</span>';
+
+      let rows = f === 'all' ? toks.slice() : toks.filter(function (t) { return t.tier === f; });
+      if (!rows.length) {
+        bodyEl.innerHTML = '<div style="padding:28px 14px;text-align:center;color:var(--muted);">' +
+          (STATE.pqc.tokenError ? ('CoinGecko 限流或离线（' + escHtml(STATE.pqc.tokenError) + '），已自动隔离。') : '正在拉取 CoinGecko Quantum-Resistant 细分代币数据...') +
+          '</div>';
+        return;
+      }
+
+      const scol = STATE.pqc.tokenSortCol;
+      const smul = STATE.pqc.tokenSortDir === 'asc' ? 1 : -1;
+      rows.sort(function (a, b) {
+        if (scol === 'symbol') return String(a.symbol).localeCompare(String(b.symbol)) * smul;
+        const av = Number.isFinite(a[scol]) ? a[scol] : -1e18;
+        const bv = Number.isFinite(b[scol]) ? b[scol] : -1e18;
+        return (av - bv) * smul;
+      });
+
+      const zecVal = toks.filter(function (t) { return t.id === 'zcash'; }).reduce(function (s, t) { return s + (t.mcap || 0); }, 0);
+      const hybVal = toks.filter(function (t) { return t.tier === 'hybrid'; }).reduce(function (s, t) { return s + (t.mcap || 0); }, 0);
+      const otherRoadVal = toks.filter(function (t) { return t.tier === 'roadmap' && t.id !== 'zcash'; }).reduce(function (s, t) { return s + (t.mcap || 0); }, 0);
+      const pieItems = [
+        { symbol: 'ZEC (隐私叙事龙头)', value: zecVal },
+        { symbol: '其他迁移路线 (NEAR/TAO等)', value: otherRoadVal },
+        { symbol: '混合/已上线 (ALGO/STRK/CKB等)', value: hybVal },
+        { symbol: '原生 PQC L1 (QRL/ABEL/OZO等)', value: nativeMcap }
+      ].filter(function (x) { return x.value > 0; });
+
+      const tArrow = function (k) { return scol === k ? (STATE.pqc.tokenSortDir === 'desc' ? ' ↓' : ' ↑') : ''; };
+      const exZecShare = totMcap > 0 ? ((exZecMcap / totMcap) * 100).toFixed(1) + '%' : '—';
+
+      bodyEl.innerHTML =
+        '<div class="pqc-split">' +
+          '<div class="pqc-side-panel">' +
+            '<div style="font-weight:700;color:var(--navy);font-size:12px;">PQC 市值分层结构（实时）</div>' +
+            '<div class="pie-box" style="padding:8px;">' +
+              buildDonutPieSvg(pieItems, 'PQC 盘面', fmtUsd(totMcap)) +
+              '<div class="pie-legend">' + buildPieLegendHtml(pieItems) + '</div>' +
+            '</div>' +
+            '<div class="research-note">' +
+              '<div><strong>[公开进展+BGW观察]：</strong>Bitget Wallet (BGW) 已于 12-04 在 14 条 EVM 链上线 EIP-7702 PQC 签名架构并设量子安全实验室。当前 ZEC 单币贡献较多权重，剔除 ZEC 后原生与混合层合计占比 <strong>' + exZecShare + '</strong>。</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="table-wrap">' +
+            '<table>' +
+              '<thead><tr>' +
+                '<th class="sortable" onclick="sortPqcTokens(\'symbol\')">标的' + tArrow('symbol') + '</th>' +
+                '<th>分层 / 抗量子密码机制</th>' +
+                '<th class="r sortable" onclick="sortPqcTokens(\'price\')">现价' + tArrow('price') + '</th>' +
+                '<th class="r sortable" onclick="sortPqcTokens(\'mcap\')">市值' + tArrow('mcap') + '</th>' +
+                '<th class="r sortable" onclick="sortPqcTokens(\'fdv\')">FDV' + tArrow('fdv') + '</th>' +
+                '<th class="r sortable" onclick="sortPqcTokens(\'vol24h\')">24h 量' + tArrow('vol24h') + '</th>' +
+                '<th class="r sortable" onclick="sortPqcTokens(\'chg24h\')">24h' + tArrow('chg24h') + '</th>' +
+                '<th class="r sortable" onclick="sortPqcTokens(\'chg7d\')">7d' + tArrow('chg7d') + '</th>' +
+                '<th class="r sortable" onclick="sortPqcTokens(\'chg30d\')">30d' + tArrow('chg30d') + '</th>' +
+                '<th class="r sortable" onclick="sortPqcTokens(\'athDropPct\')">距ATH' + tArrow('athDropPct') + '</th>' +
+              '</tr></thead>' +
+              '<tbody>' +
+                rows.map(function (t) {
+                  const bCls = t.tier === 'native' ? 'native' : (t.tier === 'hybrid' ? 'hybrid' : 'roadmap');
+                  return (
+                    '<tr>' +
+                      '<td><strong style="color:var(--navy);">' + escHtml(t.symbol) + '</strong> <span class="muted" style="font-size:10.5px;">' + escHtml(t.name) + '</span></td>' +
+                      '<td><span class="pqc-badge ' + bCls + '">' + escHtml(t.tierLabel) + '</span> <span class="muted" style="font-size:11px;">' + escHtml(t.mech) + '</span></td>' +
+                      '<td class="r num">' + fmtPx(t.price) + '</td>' +
+                      '<td class="r num" style="font-weight:700;">' + fmtUsd(t.mcap) + '</td>' +
+                      '<td class="r num">' + fmtUsd(t.fdv) + '</td>' +
+                      '<td class="r num">' + fmtUsd(t.vol24h) + '</td>' +
+                      '<td class="r num ' + ((t.chg24h || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(t.chg24h) + '</td>' +
+                      '<td class="r num ' + ((t.chg7d || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(t.chg7d) + '</td>' +
+                      '<td class="r num ' + ((t.chg30d || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(t.chg30d) + '</td>' +
+                      '<td class="r num down">' + fmtPct(t.athDropPct, 1) + '</td>' +
+                    '</tr>'
+                  );
+                }).join('') +
+              '</tbody>' +
+            '</table>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
+
+    if (STATE.pqc.tab === 'equities') {
+      const fEq = STATE.pqc.eqFilter;
+      const cntAllEq = eqs.length;
+      const cntPure = eqs.filter(function (e) { return e.group === 'pqc_pure'; }).length;
+      const cntHw = eqs.filter(function (e) { return e.group === 'quantum_hw'; }).length;
+      const cntInf = eqs.filter(function (e) { return e.group === 'infra_tech'; }).length;
+
+      barEl.innerHTML =
+        '<div class="pqc-chip-row">' +
+          '<button class="pqc-chip ' + (fEq === 'all' ? 'active' : '') + '" onclick="setPqcEqFilter(\'all\')">全部上市公司 (' + cntAllEq + ')</button>' +
+          '<button class="pqc-chip ' + (fEq === 'pqc_pure' ? 'active' : '') + '" onclick="setPqcEqFilter(\'pqc_pure\')">纯正 PQC 安全 (' + cntPure + ')</button>' +
+          '<button class="pqc-chip ' + (fEq === 'quantum_hw' ? 'active' : '') + '" onclick="setPqcEqFilter(\'quantum_hw\')">量子算力威胁侧 (' + cntHw + ')</button>' +
+          '<button class="pqc-chip ' + (fEq === 'infra_tech' ? 'active' : '') + '" onclick="setPqcEqFilter(\'infra_tech\')">大厂/网安基建 (' + cntInf + ')</button>' +
+        '</div>' +
+        '<span class="muted" style="font-size:10.5px;">数据源：Yahoo Finance（GitHub Actions 每 30 分钟实时同步 · 含股价、1D/5D/1M/YTD、市值、EV、TTM营收、EV/Sales、现金与 52W 回撤）</span>';
+
+      let rows = fEq === 'all' ? eqs.slice() : eqs.filter(function (e) { return e.group === fEq; });
+      if (!rows.length) {
+        bodyEl.innerHTML = '<div style="padding:28px 14px;text-align:center;color:var(--muted);">' +
+          '暂未获取到美股 PQC 行情数据，请点击「↻ 重置为最新云端快照」或稍后等待 GitHub Actions 自动同步。' +
+          '</div>';
+        return;
+      }
+
+      const ecol = STATE.pqc.eqSortCol;
+      const emul = STATE.pqc.eqSortDir === 'asc' ? 1 : -1;
+      rows.sort(function (a, b) {
+        if (ecol === 'symbol') return String(a.symbol).localeCompare(String(b.symbol)) * emul;
+        const av = Number.isFinite(a[ecol]) ? a[ecol] : -1e18;
+        const bv = Number.isFinite(b[ecol]) ? b[ecol] : -1e18;
+        return (av - bv) * emul;
+      });
+
+      const eArrow = function (k) { return ecol === k ? (STATE.pqc.eqSortDir === 'desc' ? ' ↓' : ' ↑') : ''; };
+
+      bodyEl.innerHTML =
+        '<div class="table-wrap" style="padding:4px 0 8px;">' +
+          '<table>' +
+            '<thead><tr>' +
+              '<th class="sortable" onclick="sortPqcEquities(\'symbol\')">代码 / 公司' + eArrow('symbol') + '</th>' +
+              '<th>赛道定位</th>' +
+              '<th class="r sortable" onclick="sortPqcEquities(\'price\')">股价' + eArrow('price') + '</th>' +
+              '<th class="r sortable" onclick="sortPqcEquities(\'chg1dPct\')">1D' + eArrow('chg1dPct') + '</th>' +
+              '<th class="r sortable" onclick="sortPqcEquities(\'chg5dPct\')">5D' + eArrow('chg5dPct') + '</th>' +
+              '<th class="r sortable" onclick="sortPqcEquities(\'chg1mPct\')">1M' + eArrow('chg1mPct') + '</th>' +
+              '<th class="r sortable" onclick="sortPqcEquities(\'chgYtdPct\')">YTD' + eArrow('chgYtdPct') + '</th>' +
+              '<th class="r sortable" onclick="sortPqcEquities(\'marketCap\')">市值' + eArrow('marketCap') + '</th>' +
+              '<th class="r sortable" onclick="sortPqcEquities(\'enterpriseValue\')">EV' + eArrow('enterpriseValue') + '</th>' +
+              '<th class="r sortable" onclick="sortPqcEquities(\'totalRevenue\')">TTM营收' + eArrow('totalRevenue') + '</th>' +
+              '<th class="r sortable" onclick="sortPqcEquities(\'revenueGrowthPct\')">营收YoY' + eArrow('revenueGrowthPct') + '</th>' +
+              '<th class="r sortable" onclick="sortPqcEquities(\'evSales\')">EV/Sales' + eArrow('evSales') + '</th>' +
+              '<th class="r sortable" onclick="sortPqcEquities(\'totalCash\')">现金储备' + eArrow('totalCash') + '</th>' +
+              '<th class="r sortable" onclick="sortPqcEquities(\'drawdown52wPct\')">距52W高' + eArrow('drawdown52wPct') + '</th>' +
+              '<th>核心 PQC 业务焦点</th>' +
+            '</tr></thead>' +
+            '<tbody>' +
+              rows.map(function (e) {
+                const gCls = e.group === 'pqc_pure' ? 'pure' : (e.group === 'quantum_hw' ? 'hw' : 'infra');
+                const evs = Number.isFinite(e.evSales) ? (e.evSales >= 100 ? e.evSales.toFixed(0) + 'x' : e.evSales.toFixed(1) + 'x') : '—';
+                return (
+                  '<tr>' +
+                    '<td><strong style="color:var(--navy);">' + escHtml(e.symbol) + '</strong> <span class="muted" style="font-size:10.5px;">' + escHtml(e.name) + '</span></td>' +
+                    '<td><span class="pqc-badge ' + gCls + '">' + escHtml(e.groupLabel) + '</span></td>' +
+                    '<td class="r num" style="font-weight:700;">' + fmtPx(e.price) + '</td>' +
+                    '<td class="r num ' + ((e.chg1dPct || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(e.chg1dPct) + '</td>' +
+                    '<td class="r num ' + ((e.chg5dPct || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(e.chg5dPct) + '</td>' +
+                    '<td class="r num ' + ((e.chg1mPct || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(e.chg1mPct) + '</td>' +
+                    '<td class="r num ' + ((e.chgYtdPct || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(e.chgYtdPct) + '</td>' +
+                    '<td class="r num" style="font-weight:700;">' + fmtUsd(e.marketCap) + '</td>' +
+                    '<td class="r num">' + fmtUsd(e.enterpriseValue) + '</td>' +
+                    '<td class="r num">' + fmtUsd(e.totalRevenue) + '</td>' +
+                    '<td class="r num ' + ((e.revenueGrowthPct || 0) >= 0 ? 'up' : 'down') + '">' + fmtPct(e.revenueGrowthPct, 1) + '</td>' +
+                    '<td class="r num">' + evs + '</td>' +
+                    '<td class="r num">' + fmtUsd(e.totalCash) + '</td>' +
+                    '<td class="r num down">' + fmtPct(e.drawdown52wPct, 1) + '</td>' +
+                    '<td class="muted" style="font-size:11px;min-width:190px;">' + escHtml(e.focus) + '</td>' +
+                  '</tr>'
+                );
+              }).join('') +
+            '</tbody>' +
+          '</table>' +
+        '</div>';
+      return;
+    }
+
+    // Tab 3: Private VC Benchmarks & BGW / Mainchain PQC Migration
+    barEl.innerHTML =
+      '<div style="font-weight:700;color:var(--navy);font-size:11.5px;">一级未上市 PQC 龙头融资基线 [公开融资基线] + Bitget Wallet (BGW) 与主流公链抗量子迁移台账 [公开行业进展]</div>' +
+      '<span class="muted" style="font-size:10.5px;">注：非上市公司融资金额与链迁移进展均明确标注出处，绝不伪造实时报价</span>';
+
+    bodyEl.innerHTML =
+      '<div style="padding:12px 14px;display:flex;flex-direction:column;gap:14px;">' +
+        '<div>' +
+          '<div style="font-weight:700;color:var(--navy);font-size:12px;margin-bottom:6px;">5A. 一级市场未上市 PQC 龙头融资与估值台账 [公开融资基线]</div>' +
+          '<div class="table-wrap" style="border:1px solid var(--border);border-radius:6px;">' +
+            '<table>' +
+              '<thead><tr><th>公司</th><th>轮次阶段</th><th>已披露融资规模</th><th>估值锚点</th><th>核心投资方</th><th>产品与赛道定位</th></tr></thead>' +
+              '<tbody>' +
+                PQC_PRIVATE_BENCHMARKS.map(function (b) {
+                  return '<tr><td style="font-weight:700;color:var(--navy);">' + escHtml(b.name) + '</td><td>' + escHtml(b.stage) + '</td><td class="num">' + escHtml(b.funding) + '</td><td class="num">' + escHtml(b.valuation) + '</td><td class="muted" style="font-size:11px;">' + escHtml(b.investors) + '</td><td style="font-size:11px;">' + escHtml(b.focus) + '</td></tr>';
+                }).join('') +
+              '</tbody>' +
+            '</table>' +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div style="font-weight:700;color:var(--navy);font-size:12px;margin-bottom:6px;">5B. Bitget Wallet (BGW) 概念与主流公链 / 托管抗量子迁移进度 [公开行业进展]</div>' +
+          '<div class="table-wrap" style="border:1px solid var(--border);border-radius:6px;">' +
+            '<table>' +
+              '<thead><tr><th>主体 / 公链</th><th>生态角色</th><th>当前抗量子状态</th><th>技术路线与近期动态</th></tr></thead>' +
+              '<tbody>' +
+                PQC_ECOSYSTEM_MIGRATION.map(function (m) {
+                  return '<tr><td style="font-weight:700;color:var(--navy);">' + escHtml(m.entity) + '</td><td class="muted">' + escHtml(m.role) + '</td><td><span class="pqc-badge hybrid">' + escHtml(m.status) + '</span></td><td style="font-size:11px;">' + escHtml(m.note) + '</td></tr>';
+                }).join('') +
+              '</tbody>' +
+            '</table>' +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div style="font-weight:700;color:var(--navy);font-size:12px;">5C. 2026 年 11 月底–12 月初 PQC 核心催化事件线 [公开行业进展]</div>' +
+          '<div class="pqc-timeline">' +
+            PQC_CATALYST_TIMELINE.map(function (ev) {
+              return '<div class="pqc-tl-card"><div class="pqc-tl-date">' + escHtml(ev.date) + '</div><div>' + escHtml(ev.text) + '</div></div>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderAllUi(pulseInsights) {
+    renderKpiCards();
+    renderCurveLegends();
+    renderEventsGrid();
+    drawMainChart();
+    renderMacroStrip();
+    renderInsights(!!pulseInsights);
+    renderPanorama();
+    renderFourChains();
+    renderPqcSection();
+    runDisplayAudit();
+  }
+
+  // ==================== 8. BUILT-IN 9-POINT DISPLAY VERIFICATION ====================
+  function runDisplayAudit() {
+    const checks = [
+      { name: 'HKT时间', ok: STATE.hktTime && STATE.hktTime.indexOf('HKT') >= 0 },
+      { name: '6大资产卡(含BNB)', ok: document.querySelectorAll('#kpiGrid .kpi-card').length === 6 },
+      { name: '7日SVG曲线', ok: document.querySelectorAll('#kpiGrid svg.spark-svg').length === 6 },
+      {
+        name: '去年至今价格主图',
+        ok: (function () {
+          const c = document.getElementById('mainChart');
+          const expected = CURVE_ASSETS.filter(function (a) { return STATE.visibleCurves[a.sym]; }).length;
+          return !!(c && c.width >= 300 && c.height >= 200 && (expected === 0 || c.__paintedSeries >= expected));
+        })()
+      },
+      { name: '事件标注', ok: document.querySelectorAll('#eventsGrid .ev-item').length >= 4 },
+      { name: '推演要点', ok: document.querySelectorAll('#insightsList li').length >= 3 },
+      { name: '四链卡片', ok: document.querySelectorAll('.chain-card .mini-stats').length === 4 },
+      { name: '四链饼图SVG', ok: document.querySelectorAll('.chain-card svg.chain-pie-svg').length >= 3 },
+      { name: 'PQC赛道与标的', ok: document.querySelectorAll('#pqcKpiGrid .macro-card').length === 4 && document.querySelectorAll('#pqcMainBody tbody tr').length >= 3 }
+    ];
+    const passed = checks.filter(function (x) { return x.ok; }).length;
+    const failedNames = checks.filter(function (x) { return !x.ok; }).map(function (x) { return x.name; });
+    setPill('pillAudit', passed === checks.length ? 'ok' : 'warn',
+      passed === checks.length
+        ? ('显示校验: ' + passed + '/' + checks.length + ' 全部通过')
+        : ('显示校验: ' + passed + '/' + checks.length + ' (待就绪: ' + failedNames.join(', ') + ')'));
+  }
+
+  // ==================== 9. INTERACTIVE CONTROLS & EXPORT ====================
+  window.setCurveRange = function (range) {
+    STATE.curveRange = range === 'rolling1y' ? 'rolling1y' : 'lastYear';
+    document.getElementById('btnRangeLastYear').classList.toggle('btn-active', STATE.curveRange === 'lastYear');
+    document.getElementById('btnRangeRolling1Y').classList.toggle('btn-active', STATE.curveRange === 'rolling1y');
+    const ttl = document.getElementById('sec2Title');
+    if (ttl) {
+      ttl.textContent = STATE.curveRange === 'rolling1y'
+        ? '二、核心资产滚动近一年价格曲线（去年同日 → 实时「今」）'
+        : '二、核心资产去年至今价格曲线（实时更新至「今」）';
+    }
+    STATE.activeEventIdx = -1;
+    STATE.lockedEventIdx = -1;
+    updateLiveNowUi();
+    renderCurveLegends();
+    renderEventsGrid();
+    drawMainChart();
+    renderInsights(false);
+    runDisplayAudit();
+  };
+
+  window.setPriceChartMode = function (mode) {
+    STATE.priceChartMode = mode === 'overlay' ? 'overlay' : 'lanes';
+    document.getElementById('btnModeLanes').classList.toggle('btn-active', STATE.priceChartMode === 'lanes');
+    document.getElementById('btnModeOverlay').classList.toggle('btn-active', STATE.priceChartMode === 'overlay');
+    drawMainChart();
+    runDisplayAudit();
+  };
+
+  window.toggleAutoLiveTick = function () {
+    STATE.autoLiveTick = !STATE.autoLiveTick;
+    const btn = document.getElementById('btnAutoTick');
+    if (btn) {
+      btn.classList.toggle('btn-active', STATE.autoLiveTick);
+      btn.textContent = STATE.autoLiveTick ? '⏱ 30s自动更新: 开' : '⏱ 30s自动更新: 关';
+    }
+    showToast(STATE.autoLiveTick ? '已开启 30 秒自动同步：曲线终点「今」将持续实时推进' : '已暂停 30 秒自动同步');
+  };
+
+  window.toggleCurve = function (sym) {
+    STATE.visibleCurves[sym] = !STATE.visibleCurves[sym];
+    renderCurveLegends();
+    drawMainChart();
+    runDisplayAudit();
+  };
+
+  window.highlightEvent = function (idx, isClick) {
+    const numIdx = typeof idx === 'number' ? idx : -1;
+    if (isClick) {
+      STATE.lockedEventIdx = (STATE.lockedEventIdx === numIdx) ? -1 : numIdx;
+      STATE.activeEventIdx = STATE.lockedEventIdx;
+    } else {
+      STATE.activeEventIdx = numIdx >= 0 ? numIdx : (STATE.lockedEventIdx >= 0 ? STATE.lockedEventIdx : -1);
+    }
+
+    const items = document.querySelectorAll('#eventsGrid .ev-item');
+    for (let i = 0; i < items.length; i++) {
+      const itemIdx = parseInt(items[i].getAttribute('data-ev-idx'), 10);
+      items[i].classList.toggle('active', itemIdx === STATE.activeEventIdx);
+    }
+
+    const canvas = document.getElementById('mainChart');
+    const tip = document.getElementById('chartTooltip');
+    const ev = STATE.activeEventIdx >= 0 ? CURVE_EVENTS[STATE.activeEventIdx] : null;
+    if (!ev || !canvas || !canvas.__meta) {
+      drawMainChart();
+      if (tip) tip.style.display = 'none';
+      return;
+    }
+
+    const meta = canvas.__meta;
+    const evSec = Math.floor(new Date(ev.date + 'T00:00:00Z').getTime() / 1000);
+    if (evSec < meta.minT || evSec > meta.maxT) {
+      drawMainChart();
+      if (tip) tip.style.display = 'none';
+      return;
+    }
+
+    const ex = meta.g.padL + ((evSec - meta.minT) / meta.spanT) * meta.g.plotW;
+    drawMainChart(ex);
+
+    if (tip) {
+      let html = '<div style="font-weight:700;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:3px;color:#FDE68A;">' + ev.id + ' ' + ev.date + '</div>';
+      html += '<div style="margin-bottom:5px;line-height:1.35;opacity:0.95;">' + escHtml(ev.text) + '</div>';
+      CURVE_ASSETS.forEach(function (a) {
+        if (!STATE.visibleCurves[a.sym]) return;
+        const arr = getWindowSeries(a.sym);
+        if (!arr.length) return;
+        let best = arr[0], bestDiff = Math.abs(arr[0].t - evSec);
+        for (let j = 1; j < arr.length; j++) {
+          const diff = Math.abs(arr[j].t - evSec);
+          if (diff < bestDiff) { bestDiff = diff; best = arr[j]; }
+        }
+        const winRet = arr[0].p > 0 ? ((best.p / arr[0].p) - 1) * 100 : 0;
+        html += '<div style="display:flex;justify-content:space-between;gap:14px;"><span>' + a.sym + '</span><span class="num"><strong>' + fmtPx(best.p) + '</strong> (' + fmtPct(winRet) + ')</span></div>';
+      });
+      tip.innerHTML = html;
+      tip.style.display = 'block';
+      const tipX = (ex + 18 + tip.offsetWidth > meta.W) ? Math.max(8, ex - tip.offsetWidth - 14) : ex + 14;
+      tip.style.left = tipX + 'px';
+      tip.style.top = '16px';
+    }
+  };
+
+  window.setPanoTab = function (tab) {
+    STATE.panoTab = tab;
+    ['tabSectors', 'tabChains', 'tabCG', 'tabPerps', 'tabPQC'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('btn-active');
+    });
+    const map = { sectors: 'tabSectors', chains: 'tabChains', cg: 'tabCG', perps: 'tabPerps', pqc: 'tabPQC' };
+    const activeBtn = document.getElementById(map[tab]);
+    if (activeBtn) activeBtn.classList.add('btn-active');
+    STATE.sortCol = 'value';
+    STATE.sortDir = 'desc';
+    renderPanorama();
+  };
+
+  window.sortPano = function (col) {
+    if (STATE.sortCol === col) STATE.sortDir = STATE.sortDir === 'desc' ? 'asc' : 'desc';
+    else { STATE.sortCol = col; STATE.sortDir = 'desc'; }
+    renderPanorama();
+  };
+
+  window.setPqcTab = function (tab) {
+    STATE.pqc.tab = (tab === 'equities' || tab === 'eco') ? tab : 'tokens';
+    renderPqcSection();
+    runDisplayAudit();
+  };
+
+  window.setPqcTokenFilter = function (f) {
+    STATE.pqc.tokenFilter = f || 'all';
+    renderPqcSection();
+    runDisplayAudit();
+  };
+
+  window.sortPqcTokens = function (col) {
+    if (STATE.pqc.tokenSortCol === col) STATE.pqc.tokenSortDir = STATE.pqc.tokenSortDir === 'desc' ? 'asc' : 'desc';
+    else { STATE.pqc.tokenSortCol = col; STATE.pqc.tokenSortDir = 'desc'; }
+    renderPqcSection();
+  };
+
+  window.setPqcEqFilter = function (f) {
+    STATE.pqc.eqFilter = f || 'all';
+    renderPqcSection();
+    runDisplayAudit();
+  };
+
+  window.sortPqcEquities = function (col) {
+    if (STATE.pqc.eqSortCol === col) STATE.pqc.eqSortDir = STATE.pqc.eqSortDir === 'desc' ? 'asc' : 'desc';
+    else { STATE.pqc.eqSortCol = col; STATE.pqc.eqSortDir = 'desc'; }
+    renderPqcSection();
+  };
+
+  window.setHip3Metric = function (m) {
+    STATE.hip3Metric = m === 'oi' ? 'oi' : 'vol24h';
+    renderFourChains();
+    runDisplayAudit();
+  };
+
+  window.exportMainChartPng = function () {
+    const src = document.getElementById('mainChart');
+    if (!src) return;
+    const dpr = window.devicePixelRatio || 1;
+    const pad = 44;
+    const out = document.createElement('canvas');
+    out.width = src.width;
+    out.height = src.height + Math.round(pad * dpr);
+    const ctx = out.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.fillStyle = '#0F2537';
+    ctx.font = 'bold ' + Math.round(14 * dpr) + 'px Georgia, serif';
+    ctx.fillText('BTC / ETH / SOL / BNB / ZEC ' + getActiveRangeLabel() + ' 美元价格曲线 · ' + STATE.hktTime, 16 * dpr, 27 * dpr);
+    ctx.drawImage(src, 0, Math.round(pad * dpr));
+    const a = document.createElement('a');
+    a.href = out.toDataURL('image/png');
+    a.download = 'crypto_panorama_price_curve.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast('已导出高清白底美元价格曲线 PNG');
+  };
+
+  function copyTextRobust(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast('已复制精简 Markdown 简报与 JSON 摘要到剪贴板');
+      }).catch(function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('已复制精简 Markdown 简报与 JSON 摘要到剪贴板');
+    } catch (e) {
+      showToast('复制受限，请使用「⬇ 导出实盘快照」');
+    }
+    document.body.removeChild(ta);
+  }
+
+  window.copyMarkdownBrief = function () {
+    const d = buildAiDigestHeader();
+    let md = '### 加密市场全景图实时简报（' + STATE.hktTime + '）\n\n';
+    md += '| 资产 | 实时价 | 24h | ' + getActiveRangeLabel() + ' |\n|---|---:|---:|---:|\n';
+    KEY_ASSETS.forEach(function (a) {
+      const p = STATE.prices[a.sym] || {};
+      const c1 = getWindowSeries(a.sym);
+      const ret = (c1.length >= 2 && c1[0].p > 0 && p.price > 0) ? fmtPct(((p.price / c1[0].p) - 1) * 100) : '—';
+      md += '| ' + a.sym + ' | ' + fmtPx(p.price) + ' | ' + fmtPct(p.chg24) + ' | ' + (a.sym === 'HYPE' ? '—' : ret) + ' |\n';
+    });
+    md += '\n- **全网 DeFi TVL**：' + d.macro.defi_tvl + ' ｜ **稳定币总规模**：' + d.macro.stablecoin_mcap + '（7d ' + d.macro.stable_7d_flow + '）\n';
+    md += '- **Hyperliquid 全站 OI**：' + d.macro.hl_oi + ' ｜ **24h 永续成交**：' + d.macro.hl_vol_24h + '\n';
+    md += '- **四大重点公链**：Robinhood TVL ' + d.four_chains.robinhood.tvl + ' / 稳定币 ' + d.four_chains.robinhood.stables + '；Arc TVL ' + d.four_chains.arc.tvl + '；Tempo TVL ' + d.four_chains.tempo.tvl + '；HIP-3 24h ' + d.four_chains.hyperliquid.hip3_vol24h + '（trade.xyz ' + d.four_chains.hyperliquid.xyz_share + '）\n';
+    md += '- **PQC 抗量子赛道**：总市值 ' + d.pqc.sector_mcap + '（剔除 ZEC ' + d.pqc.ex_zec_mcap + '，' + d.pqc.tokens_count + ' 只）；美股纯正 PQC：' + d.pqc.pure_equities + '\n\n';
+    md += '```json\n' + JSON.stringify(d, null, 2) + '\n```';
+    copyTextRobust(md);
+  };
+
+  // ==================== 10. LIVE HEARTBEAT & ORCHESTRATOR ====================
+  async function tickLiveNowPrices() {
+    if (!STATE.autoLiveTick || STATE.loading || STATE.tickingLive || document.visibilityState === 'hidden') return;
+    STATE.tickingLive = true;
+    try {
+      const ids = KEY_ASSETS.map(function (a) { return a.id; }).join(',');
+      const res = await Promise.all([
+        postHyperliquid({ type: 'allMids' }, 6000),
+        safeFetch('https://coins.llama.fi/prices/current/' + ids, null, 6500)
+      ]);
+      const mids = res[0];
+      const llama = res[1] && res[1].coins;
+      let updated = false;
+      KEY_ASSETS.forEach(function (a) {
+        let px = 0;
+        if (mids && !mids.__error && mids[a.hlCoin]) px = parseFloat(mids[a.hlCoin]) || 0;
+        if (!px && llama && llama[a.id] && llama[a.id].price > 0) px = Number(llama[a.id].price);
+        if (px > 0) {
+          STATE.prices[a.sym] = STATE.prices[a.sym] || {};
+          STATE.prices[a.sym].price = px;
+          updated = true;
+        }
+      });
+      if (updated) {
+        const hkt = getHktString();
+        STATE.hktTime = hkt.full;
+        STATE.hktShort = hkt.short;
+        document.getElementById('hktClock').textContent = STATE.hktTime;
+        appendLiveEndpointToSeries(Math.floor(Date.now() / 1000));
+        updateLiveNowUi();
+        renderKpiCards();
+        renderCurveLegends();
+        drawMainChart();
+        renderInsights(false);
+      }
+    } finally {
+      STATE.tickingLive = false;
+    }
+  }
+
+  window.refreshAll = async function (forceFull, mode) {
+    if (STATE.loading) return;
+    STATE.loading = true;
+    const b1 = document.getElementById('btnHotRefresh');
+    const b2 = document.getElementById('btnFullRefresh');
+    if (b1) b1.disabled = true;
+    if (b2) b2.disabled = true;
+
+    const prevHktFull = STATE.hktTime;
+    const prevHktShort = STATE.hktShort;
+    if (!STATE.hktTime || STATE.hktTime === '—') {
+      const hkt = getHktString();
+      STATE.hktTime = hkt.full;
+      STATE.hktShort = hkt.short;
+      document.getElementById('hktClock').textContent = STATE.hktTime;
+      updateLiveNowUi();
+    }
+
+    let okHL = false, okCoins = false, okLlama = false, okCG = false, okPqc = false;
+    try {
+      // Independent non-blocking pipelines: render immediately as each finishes
+      const pHL = fetchHyperliquidAndHip3().then(function (ok) {
+        okHL = !!ok;
+        if (okHL) appendLiveEndpointToSeries(Math.floor(Date.now() / 1000));
+        renderKpiCards();
+        renderMacroStrip();
+        renderFourChains();
+        renderInsights(false);
+        runDisplayAudit();
+      });
+
+      const pCoins = fetchCoinsAndIncrementalCurves(!!forceFull).then(function (ok) {
+        okCoins = !!ok;
+        renderKpiCards();
+        renderCurveLegends();
+        renderEventsGrid();
+        drawMainChart();
+        renderInsights(false);
+        runDisplayAudit();
+      });
+
+      const pLlama = fetchDeFiLlamaWarm(!!forceFull).then(function (ok) {
+        okLlama = !!ok;
+        renderMacroStrip();
+        renderPanorama();
+        renderFourChains();
+        renderInsights(true);
+        runDisplayAudit();
+      });
+
+      const pCG = fetchCoinGeckoOptional().then(function (ok) {
+        okCG = !!ok;
+        renderMacroStrip();
+        if (STATE.panoTab === 'cg') renderPanorama();
+        renderPqcSection();
+      });
+
+      const pPqc = fetchPqcSuite(!!forceFull).then(function (ok) {
+        okPqc = !!ok;
+        renderPqcSection();
+        if (STATE.panoTab === 'pqc') renderPanorama();
+        renderInsights(false);
+        runDisplayAudit();
+      });
+
+      await Promise.all([pHL, pCoins, pLlama, pCG, pPqc]);
+      const anyLiveOk = !!(okHL || okCoins || okLlama || okCG || okPqc);
+      if (anyLiveOk) {
+        const hktDone = getHktString();
+        STATE.hktTime = hktDone.full;
+        STATE.hktShort = hktDone.short;
+        document.getElementById('hktClock').textContent = STATE.hktTime;
+        updateLiveNowUi();
+        renderAllUi(true);
+        await persistLocalSnapshot();
+        if (mode === 'hot' || mode === 'full') {
+          showToast((mode === 'full' ? '全量深度刷新完成' : '极速增量刷新完成') + ' · ' + STATE.hktShort);
+        }
+      } else {
+        if (prevHktFull && prevHktFull !== '—') {
+          STATE.hktTime = prevHktFull;
+          STATE.hktShort = prevHktShort;
+        }
+        document.getElementById('hktClock').textContent = STATE.hktTime;
+        updateLiveNowUi();
+        renderAllUi(true);
+        if (mode === 'hot' || mode === 'full') {
+          showToast('已保留最新云端实盘快照 (' + STATE.hktTime + ')');
+        }
+      }
+    } finally {
+      STATE.loading = false;
+      if (b1) b1.disabled = false;
+      if (b2) b2.disabled = false;
+    }
+  };
+
+  // ==================== 11. BOOTSTRAP ====================
+  window.addEventListener('DOMContentLoaded', async function () {
+    const hkt = getHktString();
+    STATE.hktTime = hkt.full;
+    STATE.hktShort = hkt.short;
+    document.getElementById('hktClock').textContent = STATE.hktTime;
+
+    // Initial skeleton paint so page is never blank
+    renderAllUi(false);
+    setupChartInteractions();
+
+    // File import listener + Drag & Drop
+    const fileInput = document.getElementById('snapshotFileInput');
+    if (fileInput) {
+      fileInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () { importSnapshotText(String(reader.result || ''), file.name); };
+        reader.readAsText(file);
+      });
+    }
+
+    const overlay = document.getElementById('dropOverlay');
+    window.addEventListener('dragover', function (e) { e.preventDefault(); if (overlay) overlay.classList.add('show'); });
+    window.addEventListener('dragleave', function (e) { if (e.target === overlay) overlay.classList.remove('show'); });
+    window.addEventListener('drop', function (e) {
+      e.preventDefault();
+      if (overlay) overlay.classList.remove('show');
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () { importSnapshotText(String(reader.result || ''), file.name); };
+      reader.readAsText(file);
+    });
+
+    // Responsive canvas redraw on resize
+    let resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { drawMainChart(); runDisplayAudit(); }, 120);
+    });
+
+    // 1. Instant 0ms local hydration
+    const hadLocal = await loadLocalSnapshot();
+
+    // 2. Non-blocking live sync
+    refreshAll(false, hadLocal ? 'auto' : 'full');
+
+    // 3. Continuous 30s live "今" heartbeat
+    setInterval(tickLiveNowPrices, LIVE_TICK_MS);
+  });
+})();
+</script>
+</body>
+</html>
